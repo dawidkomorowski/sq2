@@ -28,6 +28,7 @@ internal sealed class StatsViewComponent : BehaviorComponent
         _inputComponent = Entity.CreateComponent<InputComponent>();
         _inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction(ActionBackToMainView, Key.Escape)
+            .MapAction(ActionBackToMainView, GamepadIndex.One, GamepadButton.FaceRight)
             .Build();
 
         _inputComponent.BindAction(ActionBackToMainView, OnAction_NavigateBackToMainView);
