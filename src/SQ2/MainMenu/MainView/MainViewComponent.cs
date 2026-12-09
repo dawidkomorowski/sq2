@@ -46,8 +46,13 @@ internal sealed class MainViewComponent : BehaviorComponent
         _inputComponent = Entity.CreateComponent<InputComponent>();
         _inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction(ActionNavigateUp, Key.Up)
+            .MapAction(ActionNavigateUp, GamepadIndex.One, GamepadButton.DPadUp)
+            .MapAction(ActionNavigateUp, GamepadIndex.One, GamepadAxis.LeftStickY, 0.5)
             .MapAction(ActionNavigateDown, Key.Down)
+            .MapAction(ActionNavigateDown, GamepadIndex.One, GamepadButton.DPadDown)
+            .MapAction(ActionNavigateDown, GamepadIndex.One, GamepadAxis.LeftStickY, -0.5)
             .MapAction(ActionSelect, Key.Enter)
+            .MapAction(ActionSelect, GamepadIndex.One, GamepadButton.FaceBottom)
             .Build();
 
         _inputComponent.BindAction(ActionNavigateUp, OnAction_NavigateUp);
