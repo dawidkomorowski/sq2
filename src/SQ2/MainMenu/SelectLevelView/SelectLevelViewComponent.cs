@@ -43,9 +43,15 @@ internal sealed class SelectLevelViewComponent : BehaviorComponent
         _inputComponent = Entity.CreateComponent<InputComponent>();
         _inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction(ActionBackToMainView, Key.Escape)
+            .MapAction(ActionBackToMainView, GamepadIndex.One, GamepadButton.FaceRight)
             .MapAction(ActionNextLevel, Key.Right)
+            .MapAction(ActionNextLevel, GamepadIndex.One, GamepadButton.DPadRight)
+            .MapAction(ActionNextLevel, GamepadIndex.One, GamepadAxis.LeftStickX, 0.5)
             .MapAction(ActionPreviousLevel, Key.Left)
+            .MapAction(ActionPreviousLevel, GamepadIndex.One, GamepadButton.DPadLeft)
+            .MapAction(ActionPreviousLevel, GamepadIndex.One, GamepadAxis.LeftStickX, -0.5)
             .MapAction(ActionSelectLevel, Key.Enter)
+            .MapAction(ActionSelectLevel, GamepadIndex.One, GamepadButton.FaceBottom)
             .Build();
 
         _inputComponent.BindAction(ActionBackToMainView, OnAction_NavigateBackToMainView);
