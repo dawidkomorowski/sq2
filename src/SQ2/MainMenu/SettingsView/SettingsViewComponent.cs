@@ -48,9 +48,15 @@ internal sealed class SettingsViewComponent : BehaviorComponent
         _inputComponent = Entity.CreateComponent<InputComponent>();
         _inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction(ActionBackToMainView, Key.Escape)
+            .MapAction(ActionBackToMainView, GamepadIndex.One, GamepadButton.FaceRight)
             .MapAction(ActionToggleOption, Key.Enter)
+            .MapAction(ActionToggleOption, GamepadIndex.One, GamepadButton.FaceBottom)
             .MapAction(ActionNavigateUp, Key.Up)
+            .MapAction(ActionNavigateUp, GamepadIndex.One, GamepadButton.DPadUp)
+            .MapAction(ActionNavigateUp, GamepadIndex.One, GamepadAxis.LeftStickY, 0.5)
             .MapAction(ActionNavigateDown, Key.Down)
+            .MapAction(ActionNavigateDown, GamepadIndex.One, GamepadButton.DPadDown)
+            .MapAction(ActionNavigateDown, GamepadIndex.One, GamepadAxis.LeftStickY, -0.5)
             .Build();
 
         _inputComponent.BindAction(ActionBackToMainView, OnAction_NavigateBackToMainView);
