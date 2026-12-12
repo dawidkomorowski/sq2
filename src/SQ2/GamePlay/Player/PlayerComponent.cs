@@ -109,11 +109,21 @@ internal sealed class PlayerComponent : BehaviorComponent, IRespawnable
 
         _inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction(MoveLeftAction, Key.Left)
+            .MapAction(MoveLeftAction, GamepadIndex.One, GamepadButton.DPadLeft)
+            .MapAction(MoveLeftAction, GamepadIndex.One, GamepadAxis.LeftStickX, -0.5)
             .MapAction(MoveRightAction, Key.Right)
+            .MapAction(MoveRightAction, GamepadIndex.One, GamepadButton.DPadRight)
+            .MapAction(MoveRightAction, GamepadIndex.One, GamepadAxis.LeftStickX, 0.5)
             .MapAction(MoveUpAction, Key.Up)
+            .MapAction(MoveUpAction, GamepadIndex.One, GamepadButton.DPadUp)
+            .MapAction(MoveUpAction, GamepadIndex.One, GamepadAxis.LeftStickY, 0.5)
             .MapAction(MoveDownAction, Key.Down)
+            .MapAction(MoveDownAction, GamepadIndex.One, GamepadButton.DPadDown)
+            .MapAction(MoveDownAction, GamepadIndex.One, GamepadAxis.LeftStickY, -0.5)
             .MapAction(JumpAction, Key.Space)
+            .MapAction(JumpAction, GamepadIndex.One, GamepadButton.FaceBottom)
             .MapAction(EnterDoorAction, Key.Enter)
+            .MapAction(EnterDoorAction, GamepadIndex.One, GamepadButton.FaceLeft)
             .Build();
 
         _inputComponent.BindAction(EnterDoorAction, RequestEnterDoor);
