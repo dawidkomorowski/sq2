@@ -567,6 +567,9 @@ internal sealed class PlayerComponent : BehaviorComponent, IRespawnable
     public void EnableInput()
     {
         _inputComponent.Enabled = true;
+        // Set last jump state to true to avoid triggering jump when resuming the game from pause when using gamepad.
+        // Gamepad maps A to accept and to jump so both actions get triggered when the button is pressed.
+        _lastJumpState = true;
     }
 
     public void DisableInput()

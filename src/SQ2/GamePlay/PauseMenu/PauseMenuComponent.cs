@@ -22,7 +22,6 @@ internal sealed class PauseMenuComponent : BehaviorComponent
     private const string ActionPause = "Pause";
     private const string ActionSelect = "Select";
     private const string ActionNavigateUp = "NavigateUp";
-
     private const string ActionNavigateDown = "NavigateDown";
 
     // Services
