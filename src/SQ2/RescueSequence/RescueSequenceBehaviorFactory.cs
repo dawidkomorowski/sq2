@@ -1,5 +1,4 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Physics.Systems;
 using SQ2.Core;

@@ -13,6 +13,7 @@ internal sealed class CameraMovementComponent : BehaviorComponent
     private Transform2DComponent _playerTransform = null!;
     private TimeSpan _shakeTimer = TimeSpan.Zero;
     private TimeSpan _shakeDuration = TimeSpan.Zero;
+    private double _shakeIntensity;
 
     public CameraMovementComponent(Entity entity) : base(entity)
     {
@@ -84,9 +85,8 @@ internal sealed class CameraMovementComponent : BehaviorComponent
             {
                 _shakeTimer = TimeSpan.Zero;
 
-                const double shakeIntensity = 4;
-                var shakeOffsetX = (Random.Shared.NextDouble() * 2 - 1) * shakeIntensity;
-                var shakeOffsetY = (Random.Shared.NextDouble() * 2 - 1) * shakeIntensity;
+                var shakeOffsetX = (Random.Shared.NextDouble() * 2 - 1) * _shakeIntensity;
+                var shakeOffsetY = (Random.Shared.NextDouble() * 2 - 1) * _shakeIntensity;
                 _cameraTransform.Translation += new Vector2(shakeOffsetX, shakeOffsetY);
             }
 
@@ -99,9 +99,10 @@ internal sealed class CameraMovementComponent : BehaviorComponent
         }
     }
 
-    public void ShakeCamera()
+    public void ShakeCamera(double shakeIntensity = 4d)
     {
         _shakeDuration = TimeSpan.FromSeconds(0.5);
+        _shakeIntensity = shakeIntensity;
     }
 
     public void TeleportTo(Vector2 position)
