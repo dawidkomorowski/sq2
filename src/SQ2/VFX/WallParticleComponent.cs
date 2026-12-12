@@ -3,10 +3,11 @@ using Geisha.Engine.Core;
 using Geisha.Engine.Core.Components;
 using Geisha.Engine.Core.Math;
 using Geisha.Engine.Core.SceneModel;
+using SQ2.GamePlay.Common;
 
 namespace SQ2.VFX;
 
-internal sealed class WallParticleComponent : BehaviorComponent
+internal sealed class WallParticleComponent : BehaviorComponent, IRespawnable
 {
     private Transform2DComponent _transform2DComponent = null!;
     private TimeSpan _lifeTime = TimeSpan.FromSeconds(10);
@@ -40,6 +41,11 @@ internal sealed class WallParticleComponent : BehaviorComponent
         }
 
         _lifeTime -= timeStep.DeltaTime;
+    }
+
+    public void Respawn()
+    {
+        Entity.RemoveAfterFixedTimeStep();
     }
 }
 
