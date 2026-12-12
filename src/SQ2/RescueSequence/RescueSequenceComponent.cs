@@ -148,6 +148,7 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
             }
             case Stage.JumpCycle:
             {
+                _characterComponent.CycleJumping = true;
                 break;
             }
             default:
