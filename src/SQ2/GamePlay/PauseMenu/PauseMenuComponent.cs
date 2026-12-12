@@ -57,9 +57,15 @@ internal sealed class PauseMenuComponent : BehaviorComponent
         _inputComponent = Entity.CreateComponent<InputComponent>();
         _inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction(ActionPause, Key.Escape)
+            .MapAction(ActionPause, GamepadIndex.One, GamepadButton.Start)
             .MapAction(ActionSelect, Key.Enter)
+            .MapAction(ActionSelect, GamepadIndex.One, GamepadButton.FaceBottom)
             .MapAction(ActionNavigateUp, Key.Up)
+            .MapAction(ActionNavigateUp, GamepadIndex.One, GamepadButton.DPadUp)
+            .MapAction(ActionNavigateUp, GamepadIndex.One, GamepadAxis.LeftStickY, 0.5)
             .MapAction(ActionNavigateDown, Key.Down)
+            .MapAction(ActionNavigateDown, GamepadIndex.One, GamepadButton.DPadDown)
+            .MapAction(ActionNavigateDown, GamepadIndex.One, GamepadAxis.LeftStickY, -0.5)
             .Build();
 
         _inputComponent.BindAction(ActionPause, OnActionPause);
