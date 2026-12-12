@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Linq;
 using Geisha.Engine.Core;
+using Geisha.Engine.Core.Assets;
 using Geisha.Engine.Core.Components;
+using Geisha.Engine.Core.Math;
 using Geisha.Engine.Core.SceneModel;
+using Geisha.Engine.Rendering;
+using Geisha.Engine.Rendering.Components;
 using SQ2.GamePlay.Common;
 using SQ2.GamePlay.PauseMenu;
 using SQ2.GamePlay.Player;
@@ -14,6 +18,8 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
     private Stage _stage = Stage.Start;
     private TimeSpan _waitTimer = TimeSpan.Zero;
 
+    private readonly IAssetStore _assetStore;
+
     private CinematicCameraComponent _cinematicCamera = null!;
     private CameraMovementComponent _cameraMovementComponent = null!;
     private PauseMenuComponent _pauseMenu = null!;
@@ -21,8 +27,11 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
     private Transform2DComponent _playerTransform = null!;
     private KeyGateComponent _keyGate = null!;
 
-    public RescueSequenceComponent(Entity entity) : base(entity)
+    private Entity? _key;
+
+    public RescueSequenceComponent(Entity entity, IAssetStore assetStore) : base(entity)
     {
+        _assetStore = assetStore;
     }
 
     public override void OnStart()
@@ -44,6 +53,17 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
                 _cinematicCamera.Show();
                 _pauseMenu.Disable();
                 _playerComponent.DisableInput();
+
+                _key = _playerComponent.Entity.CreateChildEntity();
+                var keyTransform = _key.CreateComponent<Transform2DComponent>();
+                keyTransform.Translation = new Vector2(-12, -5);
+                keyTransform.Scale = new Vector2(-1, 1);
+                keyTransform.IsInterpolated = true;
+                var keyRenderer = _key.CreateComponent<SpriteRendererComponent>();
+                keyRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+                keyRenderer.OrderInLayer = 1;
+                keyRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("d9168910-07b8-4522-87f3-149d04cd509c"));
+
                 _playerComponent.ForceMoveLeft = true;
                 _stage = Stage.ApproachGate;
                 break;
@@ -65,6 +85,12 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
                 _waitTimer += TimeStep.FixedDeltaTime;
                 if (_waitTimer > TimeSpan.FromMilliseconds(500))
                 {
+                    if (_key is not null)
+                    {
+                        _key.RemoveAfterFixedTimeStep();
+                        _key = null;
+                    }
+
                     _keyGate.Open();
                     _stage = Stage.WaitForGateOpen;
                 }
@@ -115,5 +141,12 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
 
 internal sealed class RescueSequenceComponentFactory : ComponentFactory<RescueSequenceComponent>
 {
-    protected override RescueSequenceComponent CreateComponent(Entity entity) => new(entity);
+    private readonly IAssetStore _assetStore;
+
+    public RescueSequenceComponentFactory(IAssetStore assetStore)
+    {
+        _assetStore = assetStore;
+    }
+
+    protected override RescueSequenceComponent CreateComponent(Entity entity) => new(entity, _assetStore);
 }
