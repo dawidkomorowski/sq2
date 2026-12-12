@@ -237,7 +237,7 @@
   </object>
  </objectgroup>
  <objectgroup id="2" name="GamePlayObjects">
-  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="3720.33" y="420.667">
+  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="1108.33" y="420.667">
    <point/>
   </object>
   <object id="7" name="Boss Fight" type="BossWorm" gid="189" x="4104" y="522" width="24" height="24">

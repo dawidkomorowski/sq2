@@ -47,6 +47,7 @@ internal static class GlobalSettings
         public const string GameWorld = "GameWorld";
         public const string LoadingScreen = "LoadingScreen";
         public const string LevelSummary = "LevelSummary";
+        public const string RescueSequence = "RescueSequence";
     }
 
     public static class SpecialEntities

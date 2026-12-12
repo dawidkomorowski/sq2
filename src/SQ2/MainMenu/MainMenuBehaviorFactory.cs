@@ -106,6 +106,7 @@ internal sealed class MainMenuBehaviorFactory : ISceneBehaviorFactory
             var menuBackground = Path.Combine("Assets", "Maps", "Menu.tmx");
             _mapLoader.LoadMap(Scene, menuBackground);
 
+            // Remove PlayerComponent as it requires additional systems and components to be set up.
             foreach (var entity in Scene.AllEntities)
             {
                 if (entity.HasComponent<PlayerComponent>())

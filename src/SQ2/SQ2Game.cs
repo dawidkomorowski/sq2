@@ -22,6 +22,7 @@ using SQ2.MainMenu.MainView;
 using SQ2.MainMenu.SelectLevelView;
 using SQ2.MainMenu.SettingsView;
 using SQ2.MainMenu.StatsView;
+using SQ2.RescueSequence;
 using SQ2.UI;
 using SQ2.VFX;
 
@@ -43,6 +44,7 @@ internal class SQ2Game : Game
             Core = configuration.Core with
             {
                 StartUpSceneBehavior = DevConfig.MapFile is not null ? GlobalSettings.SceneNames.GameWorld : GlobalSettings.SceneNames.MainMenu,
+                //StartUpSceneBehavior = GlobalSettings.SceneNames.RescueSequence,
                 CustomGameLoopSteps = new[]
                 {
                     "CheckPointSystem",
@@ -103,6 +105,7 @@ internal class SQ2Game : Game
         componentsRegistry.RegisterSceneBehaviorFactory<GameWorldBehaviorFactory>();
         componentsRegistry.RegisterSceneBehaviorFactory<LoadingScreenBehaviorFactory>();
         componentsRegistry.RegisterSceneBehaviorFactory<LevelSummaryBehaviorFactory>();
+        componentsRegistry.RegisterSceneBehaviorFactory<RescueSequenceBehaviorFactory>();
 
         // Development components
         componentsRegistry.RegisterComponentFactory<DevControlsComponentFactory>();
@@ -181,6 +184,9 @@ internal class SQ2Game : Game
         componentsRegistry.RegisterComponentFactory<LevelPreviewComponentFactory>();
         componentsRegistry.RegisterComponentFactory<SettingsViewComponentFactory>();
         componentsRegistry.RegisterComponentFactory<StatsViewComponentFactory>();
+
+        // Rescue sequence
+        componentsRegistry.RegisterComponentFactory<RescueSequenceComponentFactory>();
 
         // UI
         componentsRegistry.RegisterComponentFactory<NumberRendererComponentFactory>();
