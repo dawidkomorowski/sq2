@@ -96,6 +96,43 @@ internal sealed class EntityFactory
         return entity;
     }
 
+    public Entity CreateCharacter(Scene scene, Vector2 position, CharacterSkin skin)
+    {
+        var entity = scene.CreateEntity();
+        entity.CreateComponent<CharacterComponent>();
+        var transform2DComponent = entity.CreateComponent<Transform2DComponent>();
+        transform2DComponent.Translation = position;
+        transform2DComponent.Scale = new Vector2(-1, 1);
+        transform2DComponent.IsInterpolated = true;
+        var rectangleColliderComponent = entity.CreateComponent<RectangleColliderComponent>();
+        rectangleColliderComponent.Dimensions = new Vector2(14, 22);
+        var kinematicRigidBody2DComponent = entity.CreateComponent<KinematicRigidBody2DComponent>();
+        kinematicRigidBody2DComponent.EnableCollisionResponse = true;
+
+        var spriteEntity = entity.CreateChildEntity();
+        var spriteTransform2DComponent = spriteEntity.CreateComponent<Transform2DComponent>();
+        spriteTransform2DComponent.Translation = new Vector2(0, 1);
+        var spriteRendererComponent = spriteEntity.CreateComponent<SpriteRendererComponent>();
+        spriteRendererComponent.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        var spriteAnimationComponent = spriteEntity.CreateComponent<SpriteAnimationComponent>();
+
+        var assetId = skin switch
+        {
+            CharacterSkin.Blue => AssetId.Parse("29198879-8fa2-49b5-bba8-e33da22b9741"),
+            CharacterSkin.Pink => throw new ArgumentOutOfRangeException(nameof(skin), skin, null),
+            CharacterSkin.Yellow => throw new ArgumentOutOfRangeException(nameof(skin), skin, null),
+            CharacterSkin.Beige => throw new ArgumentOutOfRangeException(nameof(skin), skin, null),
+            _ => throw new ArgumentOutOfRangeException(nameof(skin), skin, null)
+        };
+        spriteAnimationComponent.AddAnimation("Walk", _assetStore.GetAsset<SpriteAnimation>(assetId));
+        spriteAnimationComponent.PlayInLoop = true;
+        spriteAnimationComponent.PlaybackSpeed = 3;
+        spriteAnimationComponent.PlayAnimation("Walk");
+        spriteAnimationComponent.Pause();
+
+        return entity;
+    }
+
     public Entity CreateStaticGeometry(Scene scene, int tx, int ty, AssetId assetId, Orientation orientation)
     {
         var entity = scene.CreateEntity();

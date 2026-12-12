@@ -11,6 +11,7 @@ using SQ2.GamePlay.Boss.Bat;
 using SQ2.GamePlay.Boss.Worm;
 using SQ2.GamePlay.Common;
 using SQ2.GamePlay.Player;
+using SQ2.RescueSequence;
 
 namespace SQ2.Core;
 
@@ -380,6 +381,18 @@ internal sealed class MapLoader
                 {
                     var position = objectPosition + tileCenterOffset + new Vector2(0, -6);
                     _entityFactory.CreateButton(scene, position, tiledObject.Id);
+                    break;
+                }
+                case "Character" when tiledObject is TiledObject.Tile:
+                {
+                    var position = objectPosition + tileCenterOffset;
+                    var skin = CharacterSkin.Blue;
+                    if (tiledObject.Properties.TryGetProperty("Skin", out var skinProperty))
+                    {
+                        skin = Enum.Parse<CharacterSkin>(skinProperty.StringValue);
+                    }
+
+                    _entityFactory.CreateCharacter(scene, position, skin);
                     break;
                 }
                 case "Coin" when tiledObject is TiledObject.Tile:

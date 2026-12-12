@@ -26,6 +26,7 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
     private PlayerComponent _playerComponent = null!;
     private Transform2DComponent _playerTransform = null!;
     private KeyGateComponent _keyGate = null!;
+    private CharacterComponent _characterComponent = null!;
 
     private Entity? _key;
 
@@ -42,6 +43,7 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
         _playerComponent = Query.GetPlayerComponent(Scene);
         _playerTransform = Query.GetPlayerTransformComponent(Scene);
         _keyGate = Scene.RootEntities.Single(e => e.HasComponent<KeyGateComponent>()).GetComponent<KeyGateComponent>();
+        _characterComponent = Scene.RootEntities.Single(e => e.HasComponent<CharacterComponent>()).GetComponent<CharacterComponent>();
     }
 
     public override void OnFixedUpdate()
@@ -63,6 +65,8 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
                 keyRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
                 keyRenderer.OrderInLayer = 1;
                 keyRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("d9168910-07b8-4522-87f3-149d04cd509c"));
+
+                _cameraMovementComponent.PointOfInterest = _characterComponent.Entity.GetComponent<Transform2DComponent>();
 
                 _playerComponent.ForceMoveLeft = true;
                 _stage = Stage.ApproachGate;
@@ -121,6 +125,29 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
             case Stage.ApproachFriend:
             {
                 _playerComponent.ForceMoveLeft = true;
+
+                var characterTransform = _characterComponent.Entity.GetComponent<Transform2DComponent>();
+                if (_playerTransform.Translation.Distance(characterTransform.Translation) < 60)
+                {
+                    _playerComponent.ForceMoveLeft = false;
+                    _waitTimer = TimeSpan.Zero;
+                    _stage = Stage.WaitAtFriend;
+                }
+
+                break;
+            }
+            case Stage.WaitAtFriend:
+            {
+                _waitTimer += TimeStep.FixedDeltaTime;
+                if (_waitTimer > TimeSpan.FromMilliseconds(500))
+                {
+                    _stage = Stage.JumpCycle;
+                }
+
+                break;
+            }
+            case Stage.JumpCycle:
+            {
                 break;
             }
             default:
@@ -135,7 +162,9 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
         OpenGate,
         WaitForGateOpen,
         WaitAfterGateIsOpen,
-        ApproachFriend
+        ApproachFriend,
+        WaitAtFriend,
+        JumpCycle
     }
 }
 

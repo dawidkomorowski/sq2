@@ -246,6 +246,38 @@
         {
             "color": "#ffa0a0a4",
             "drawFill": true,
+            "id": 39,
+            "members": [
+                {
+                    "name": "Skin",
+                    "propertyType": "CharacterSkin",
+                    "type": "string",
+                    "value": "Blue"
+                }
+            ],
+            "name": "Character",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
+            "id": 40,
+            "name": "CharacterSkin",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "Blue",
+                "Pink",
+                "Yellow",
+                "Beige"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
             "id": 4,
             "members": [
                 {

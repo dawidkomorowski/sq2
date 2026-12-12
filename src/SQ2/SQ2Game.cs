@@ -187,6 +187,7 @@ internal class SQ2Game : Game
         // Rescue sequence
         componentsRegistry.RegisterComponentFactory<RescueSequenceComponentFactory>();
         componentsRegistry.RegisterComponentFactory<KeyGateComponentFactory>();
+        componentsRegistry.RegisterComponentFactory<CharacterComponentFactory>();
 
         // UI
         componentsRegistry.RegisterComponentFactory<NumberRendererComponentFactory>();

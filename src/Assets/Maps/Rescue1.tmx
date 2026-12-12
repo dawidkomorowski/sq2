@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="150" height="50" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="8">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="150" height="50" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="9">
  <properties>
   <property name="Background" propertytype="Background" value="Default"/>
  </properties>
@@ -66,5 +66,10 @@
   <object id="5" type="Metadata" gid="29" x="1512" y="486" width="18" height="18"/>
   <object id="6" type="Metadata" gid="10" x="1512" y="450" width="18" height="18"/>
   <object id="7" type="KeyGate" gid="10" x="1512" y="468" width="18" height="18"/>
+  <object id="8" type="Character" gid="183" x="1170" y="486" width="24" height="24">
+   <properties>
+    <property name="Skin" propertytype="CharacterSkin" value="Blue"/>
+   </properties>
+  </object>
  </objectgroup>
 </map>
