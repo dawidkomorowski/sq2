@@ -452,11 +452,10 @@ internal sealed class MapLoader
                     _entityFactory.CreateGreenEnemy(scene, position, initialMovementDirection, requireActivation: true, activationGroupId, minX, maxX);
                     break;
                 }
-                case "KeyHole" when tiledObject is TiledObject.Tile:
+                case "KeyGate" when tiledObject is TiledObject.Tile:
                 {
-                    var keysRequired = tiledObject.Properties.GetPropertyOrNull("KeysRequired")?.IntValue ?? 1;
                     var position = objectPosition + tileCenterOffset;
-                    _entityFactory.CreateKeyHole(scene, position, keysRequired);
+                    _entityFactory.CreateKeyGate(scene, position);
                     break;
                 }
                 case "LevelCompleteTrigger" when tiledObject is TiledObject.Rectangle:

@@ -156,7 +156,6 @@ internal class SQ2Game : Game
         componentsRegistry.RegisterComponentFactory<ButtonComponentFactory>();
         componentsRegistry.RegisterComponentFactory<DestructibleWallComponentFactory>();
         componentsRegistry.RegisterComponentFactory<KeyComponentFactory>();
-        componentsRegistry.RegisterComponentFactory<KeyHoleComponentFactory>();
         componentsRegistry.RegisterComponentFactory<RaisingWaterComponentFactory>();
         componentsRegistry.RegisterComponentFactory<DoorComponentFactory>();
         // Pause menu
@@ -187,6 +186,7 @@ internal class SQ2Game : Game
 
         // Rescue sequence
         componentsRegistry.RegisterComponentFactory<RescueSequenceComponentFactory>();
+        componentsRegistry.RegisterComponentFactory<KeyGateComponentFactory>();
 
         // UI
         componentsRegistry.RegisterComponentFactory<NumberRendererComponentFactory>();

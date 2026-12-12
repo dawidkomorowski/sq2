@@ -22,6 +22,7 @@ using SQ2.GamePlay.Enemies;
 using SQ2.GamePlay.LevelGeometry;
 using SQ2.GamePlay.Player;
 using SQ2.MainMenu;
+using SQ2.RescueSequence;
 using SQ2.UI;
 using SQ2.VFX;
 
@@ -391,17 +392,38 @@ internal sealed class EntityFactory
         return entity;
     }
 
-    public Entity CreateKeyHole(Scene scene, Vector2 position, int keysRequired)
+    public Entity CreateKeyGate(Scene scene, Vector2 position)
     {
         var entity = scene.CreateEntity();
-        var keyHoleComponent = entity.CreateComponent<KeyHoleComponent>();
-        keyHoleComponent.KeysRequired = keysRequired;
+        entity.CreateComponent<KeyGateComponent>();
         var transform2DComponent = entity.CreateComponent<Transform2DComponent>();
         transform2DComponent.Translation = position;
-        var spriteRendererComponent = entity.CreateComponent<SpriteRendererComponent>();
-        spriteRendererComponent.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("b1535e09-96d5-4f20-9934-0204cb7a9abc"));
-        spriteRendererComponent.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
-        entity.CreateComponent<TileColliderComponent>();
+        var rectangleColliderComponent = entity.CreateComponent<RectangleColliderComponent>();
+        rectangleColliderComponent.Dimensions = new Vector2(18, 54);
+        entity.CreateComponent<KinematicRigidBody2DComponent>();
+
+        var keyHoleSegment = entity.CreateChildEntity();
+        var keyHoleSegmentTransform = keyHoleSegment.CreateComponent<Transform2DComponent>();
+        keyHoleSegmentTransform.Translation = new Vector2(0, -18);
+        keyHoleSegmentTransform.Scale = new Vector2(1, 1.02);
+        var keyHoleSegmentRenderer = keyHoleSegment.CreateComponent<SpriteRendererComponent>();
+        keyHoleSegmentRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("b1535e09-96d5-4f20-9934-0204cb7a9abc"));
+        keyHoleSegmentRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+
+        var middleSegment = entity.CreateChildEntity();
+        middleSegment.CreateComponent<Transform2DComponent>();
+        var middleSegmentRenderer = middleSegment.CreateComponent<SpriteRendererComponent>();
+        middleSegmentRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("43f8c762-6983-4613-85e8-e30c240e7e9a"));
+        middleSegmentRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+
+        var topSegment = entity.CreateChildEntity();
+        var topSegmentTransform = topSegment.CreateComponent<Transform2DComponent>();
+        topSegmentTransform.Translation = new Vector2(0, 18);
+        topSegmentTransform.Scale = new Vector2(1, 1.02);
+        var topSegmentRenderer = topSegment.CreateComponent<SpriteRendererComponent>();
+        topSegmentRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("43f8c762-6983-4613-85e8-e30c240e7e9a"));
+        topSegmentRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+
         return entity;
     }
 

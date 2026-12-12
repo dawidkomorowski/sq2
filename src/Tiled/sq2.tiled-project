@@ -419,15 +419,10 @@
         {
             "color": "#ffa0a0a4",
             "drawFill": true,
-            "id": 11,
+            "id": 38,
             "members": [
-                {
-                    "name": "KeysRequired",
-                    "type": "int",
-                    "value": 1
-                }
             ],
-            "name": "KeyHole",
+            "name": "KeyGate",
             "type": "class",
             "useAs": [
                 "object",
