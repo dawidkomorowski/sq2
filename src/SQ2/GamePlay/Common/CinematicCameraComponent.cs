@@ -75,6 +75,13 @@ internal sealed class CinematicCameraComponent : BehaviorComponent
         _bottomBarTargetPosition = _bottomBarInViewPosition;
     }
 
+    public void ShowImmediate()
+    {
+        Show();
+        _topBarTransform.Translation = _topBarTargetPosition;
+        _bottomBarTransform.Translation = _bottomBarTargetPosition;
+    }
+
     public void Hide()
     {
         _topBarTargetPosition = _topBarOutOfViewPosition;

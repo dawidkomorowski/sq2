@@ -53,7 +53,7 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
         {
             case Stage.Start:
             {
-                _cinematicCamera.Show();
+                _cinematicCamera.ShowImmediate();
                 _pauseMenu.Disable();
                 _playerComponent.DisableInput();
 
