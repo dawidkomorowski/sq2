@@ -10,6 +10,7 @@ using Geisha.Engine.Rendering.Components;
 using SQ2.GamePlay.Common;
 using SQ2.GamePlay.PauseMenu;
 using SQ2.GamePlay.Player;
+using SQ2.VFX;
 
 namespace SQ2.RescueSequence;
 
@@ -141,6 +142,7 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
                 _waitTimer += TimeStep.FixedDeltaTime;
                 if (_waitTimer > TimeSpan.FromMilliseconds(500))
                 {
+                    _waitTimer = TimeSpan.Zero;
                     _stage = Stage.JumpCycle;
                 }
 
@@ -148,7 +150,26 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
             }
             case Stage.JumpCycle:
             {
+                _waitTimer += TimeStep.FixedDeltaTime;
                 _characterComponent.CycleJumping = true;
+
+                if (_waitTimer > TimeSpan.FromMilliseconds(2000))
+                {
+                    var camera = _cinematicCamera.Entity;
+                    var fadeOutEntity = camera.CreateChildEntity();
+                    var fadeInOutComponent = fadeOutEntity.CreateComponent<FadeInOutComponent>();
+                    fadeInOutComponent.Mode = FadeInOutComponent.FadeMode.Out;
+                    fadeInOutComponent.Duration = TimeSpan.FromSeconds(2);
+                    // TODO: Transition to next level.
+                    //fadeInOutComponent.OnComplete = fadeInEntity.RemoveAfterFullFrame;
+
+                    _stage = Stage.WaitForFadeOut;
+                }
+
+                break;
+            }
+            case Stage.WaitForFadeOut:
+            {
                 break;
             }
             default:
@@ -165,7 +186,8 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
         WaitAfterGateIsOpen,
         ApproachFriend,
         WaitAtFriend,
-        JumpCycle
+        JumpCycle,
+        WaitForFadeOut
     }
 }
 
