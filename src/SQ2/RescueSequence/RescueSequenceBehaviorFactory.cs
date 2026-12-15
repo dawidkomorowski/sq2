@@ -13,28 +13,33 @@ internal sealed class RescueSequenceBehaviorFactory : ISceneBehaviorFactory
     private readonly EntityFactory _entityFactory;
     private readonly MapLoader _mapLoader;
     private readonly IPhysicsSystem _physicsSystem;
+    private readonly GameStateService _gameStateService;
 
-    public RescueSequenceBehaviorFactory(EntityFactory entityFactory, MapLoader mapLoader, IPhysicsSystem physicsSystem)
+    public RescueSequenceBehaviorFactory(EntityFactory entityFactory, MapLoader mapLoader, IPhysicsSystem physicsSystem, GameStateService gameStateService)
     {
         _entityFactory = entityFactory;
         _mapLoader = mapLoader;
         _physicsSystem = physicsSystem;
+        _gameStateService = gameStateService;
     }
 
     public string BehaviorName => SceneBehaviorName;
-    public SceneBehavior Create(Scene scene) => new RescueSequenceBehavior(scene, _entityFactory, _mapLoader, _physicsSystem);
+    public SceneBehavior Create(Scene scene) => new RescueSequenceBehavior(scene, _entityFactory, _mapLoader, _physicsSystem, _gameStateService);
 
     private sealed class RescueSequenceBehavior : SceneBehavior
     {
         private readonly EntityFactory _entityFactory;
         private readonly MapLoader _mapLoader;
         private readonly IPhysicsSystem _physicsSystem;
+        private readonly GameStateService _gameStateService;
 
-        public RescueSequenceBehavior(Scene scene, EntityFactory entityFactory, MapLoader mapLoader, IPhysicsSystem physicsSystem) : base(scene)
+        public RescueSequenceBehavior(Scene scene, EntityFactory entityFactory, MapLoader mapLoader, IPhysicsSystem physicsSystem,
+            GameStateService gameStateService) : base(scene)
         {
             _entityFactory = entityFactory;
             _mapLoader = mapLoader;
             _physicsSystem = physicsSystem;
+            _gameStateService = gameStateService;
         }
 
         public override string Name => SceneBehaviorName;
@@ -52,8 +57,7 @@ internal sealed class RescueSequenceBehaviorFactory : ISceneBehaviorFactory
             var pauseMenu = uiRoot.CreateChildEntity();
             pauseMenu.CreateComponent<PauseMenuComponent>();
 
-            // TODO: Parameterize from game state to use different rescue sequence after each boss.
-            var rescueMap = Path.Combine("Assets", "Maps", "Rescue1.tmx");
+            var rescueMap = _gameStateService.GetRescueMapFile();
             _mapLoader.LoadMap(Scene, rescueMap);
 
             _physicsSystem.SynchronizePhysicsState();

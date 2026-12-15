@@ -9,7 +9,7 @@ internal sealed class GameStateService
 {
     private readonly GameSaveService _gameSaveService;
     private int _selectedLevel;
-    private LevelCollectibles _completedLevelCollectibles;
+    private CompletedLevelInfo _completedLevelInfo;
 
     public GameStateService(GameSaveService gameSaveService)
     {
@@ -60,8 +60,9 @@ internal sealed class GameStateService
 
         _gameSaveService.SaveGame();
 
-        _completedLevelCollectibles = new LevelCollectibles
+        _completedLevelInfo = new CompletedLevelInfo
         {
+            LevelIndex = completedLevel,
             CollectedCoins = collectedCoins,
             HasDiamond = !string.IsNullOrEmpty(LevelInfo.Levels[completedLevel].DiamondId),
             IsDiamondCollected = IsDiamondCollected(LevelInfo.Levels[completedLevel].DiamondId)
@@ -81,7 +82,7 @@ internal sealed class GameStateService
         _gameSaveService.SaveGame();
     }
 
-    public LevelCollectibles GetCompletedLevelCollectibles() => _completedLevelCollectibles;
+    public CompletedLevelInfo GetCompletedLevelInfo() => _completedLevelInfo;
 
     public void RegisterPlayerDeath()
     {
@@ -100,14 +101,20 @@ internal sealed class GameStateService
         return GetMapPath(LevelInfo.Levels[_selectedLevel].MapFileName);
     }
 
+    public string GetRescueMapFile()
+    {
+        return GetMapPath(LevelInfo.Levels[_completedLevelInfo.LevelIndex].RescueMapFileName);
+    }
+
     private static string GetMapPath(string mapFileName)
     {
         return Path.Combine("Assets", "Maps", mapFileName);
     }
 }
 
-internal readonly record struct LevelCollectibles
+internal readonly record struct CompletedLevelInfo
 {
+    public int LevelIndex { get; init; }
     public int CollectedCoins { get; init; }
     public bool HasDiamond { get; init; }
     public bool IsDiamondCollected { get; init; }

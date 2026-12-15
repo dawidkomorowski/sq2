@@ -66,10 +66,10 @@ internal sealed class LevelSummaryBehaviorFactory : ISceneBehaviorFactory
             spriteAnimationComponent.PlaybackSpeed = 3;
             spriteAnimationComponent.PlayAnimation("Walk");
 
-            var levelCollectibles = _gameStateService.GetCompletedLevelCollectibles();
+            var completedLevelInfo = _gameStateService.GetCompletedLevelInfo();
 
-            var coinInfoEntity = CreateCoinInfo(levelCollectibles.CollectedCoins);
-            var diamondInfoEntity = CreateDiamondInfo(levelCollectibles.HasDiamond, levelCollectibles.IsDiamondCollected);
+            var coinInfoEntity = CreateCoinInfo(completedLevelInfo.CollectedCoins);
+            var diamondInfoEntity = CreateDiamondInfo(completedLevelInfo.HasDiamond, completedLevelInfo.IsDiamondCollected);
 
             var animationEntity = Scene.CreateEntity();
             var levelSummaryAnimationComponent = animationEntity.CreateComponent<LevelSummaryAnimationComponent>();
