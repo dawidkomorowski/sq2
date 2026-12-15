@@ -20,6 +20,7 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
     private TimeSpan _waitTimer = TimeSpan.Zero;
 
     private readonly IAssetStore _assetStore;
+    private readonly ISceneManager _sceneManager;
 
     private CinematicCameraComponent _cinematicCamera = null!;
     private CameraMovementComponent _cameraMovementComponent = null!;
@@ -31,9 +32,10 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
 
     private Entity? _key;
 
-    public RescueSequenceComponent(Entity entity, IAssetStore assetStore) : base(entity)
+    public RescueSequenceComponent(Entity entity, IAssetStore assetStore, ISceneManager sceneManager) : base(entity)
     {
         _assetStore = assetStore;
+        _sceneManager = sceneManager;
     }
 
     public override void OnStart()
@@ -160,8 +162,7 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
                     var fadeInOutComponent = fadeOutEntity.CreateComponent<FadeInOutComponent>();
                     fadeInOutComponent.Mode = FadeInOutComponent.FadeMode.Out;
                     fadeInOutComponent.Duration = TimeSpan.FromSeconds(2);
-                    // TODO: Transition to next level.
-                    //fadeInOutComponent.OnComplete = fadeInEntity.RemoveAfterFullFrame;
+                    fadeInOutComponent.OnComplete = () => { _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.LevelSummary); };
 
                     _stage = Stage.WaitForFadeOut;
                 }
@@ -194,11 +195,13 @@ internal sealed class RescueSequenceComponent : BehaviorComponent
 internal sealed class RescueSequenceComponentFactory : ComponentFactory<RescueSequenceComponent>
 {
     private readonly IAssetStore _assetStore;
+    private readonly ISceneManager _sceneManager;
 
-    public RescueSequenceComponentFactory(IAssetStore assetStore)
+    public RescueSequenceComponentFactory(IAssetStore assetStore, ISceneManager sceneManager)
     {
         _assetStore = assetStore;
+        _sceneManager = sceneManager;
     }
 
-    protected override RescueSequenceComponent CreateComponent(Entity entity) => new(entity, _assetStore);
+    protected override RescueSequenceComponent CreateComponent(Entity entity) => new(entity, _assetStore, _sceneManager);
 }

@@ -68,7 +68,7 @@ internal sealed class KeyComponent : BehaviorComponent, IRespawnable
             if (_timer >= TimeSpan.FromSeconds(3))
             {
                 _gameStateService.CompleteLevel(_playerComponent.CoinsCollected);
-                _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.LevelSummary);
+                _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.RescueSequence);
             }
 
             return;
