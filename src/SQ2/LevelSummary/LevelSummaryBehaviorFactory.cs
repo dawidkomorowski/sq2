@@ -56,26 +56,35 @@ internal sealed class LevelSummaryBehaviorFactory : ISceneBehaviorFactory
             backgroundRenderer.FillInterior = true;
             backgroundRenderer.Color = Color.Black;
 
-            var playerCharacterEntity = Scene.CreateEntity();
-            playerCharacterEntity.CreateComponent<Transform2DComponent>();
-            var spriteRendererComponent = playerCharacterEntity.CreateComponent<SpriteRendererComponent>();
-            spriteRendererComponent.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
-            var spriteAnimationComponent = playerCharacterEntity.CreateComponent<SpriteAnimationComponent>();
-            spriteAnimationComponent.AddAnimation("Walk", _assetStore.GetAsset<SpriteAnimation>(AssetId.Parse("d7a11945-11f6-41a3-90fb-46dae40c6c56")));
-            spriteAnimationComponent.PlayInLoop = true;
-            spriteAnimationComponent.PlaybackSpeed = 3;
-            spriteAnimationComponent.PlayAnimation("Walk");
-
             var completedLevelInfo = _gameStateService.GetCompletedLevelInfo();
+
+            var characterGroup = Scene.CreateEntity();
+            characterGroup.CreateComponent<Transform2DComponent>();
+            var playerCharacter = CreateCharacter(AssetId.Parse("d7a11945-11f6-41a3-90fb-46dae40c6c56"));
+            playerCharacter.Parent = characterGroup;
 
             var coinInfoEntity = CreateCoinInfo(completedLevelInfo.CollectedCoins);
             var diamondInfoEntity = CreateDiamondInfo(completedLevelInfo.HasDiamond, completedLevelInfo.IsDiamondCollected);
 
             var animationEntity = Scene.CreateEntity();
             var levelSummaryAnimationComponent = animationEntity.CreateComponent<LevelSummaryAnimationComponent>();
-            levelSummaryAnimationComponent.PlayerCharacter = playerCharacterEntity;
+            levelSummaryAnimationComponent.CharacterGroup = characterGroup;
             levelSummaryAnimationComponent.CoinInfo = coinInfoEntity;
             levelSummaryAnimationComponent.DiamondInfo = diamondInfoEntity;
+        }
+
+        private Entity CreateCharacter(AssetId characterAnimationId)
+        {
+            var characterEntity = Scene.CreateEntity();
+            characterEntity.CreateComponent<Transform2DComponent>();
+            var spriteRendererComponent = characterEntity.CreateComponent<SpriteRendererComponent>();
+            spriteRendererComponent.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+            var spriteAnimationComponent = characterEntity.CreateComponent<SpriteAnimationComponent>();
+            spriteAnimationComponent.AddAnimation("Walk", _assetStore.GetAsset<SpriteAnimation>(characterAnimationId));
+            spriteAnimationComponent.PlayInLoop = true;
+            spriteAnimationComponent.PlaybackSpeed = 3;
+            spriteAnimationComponent.PlayAnimation("Walk");
+            return characterEntity;
         }
 
         private Entity CreateCoinInfo(int collectedCoins)
