@@ -119,9 +119,9 @@ internal sealed class EntityFactory
         var assetId = skin switch
         {
             CharacterSkin.Blue => AssetId.Parse("29198879-8fa2-49b5-bba8-e33da22b9741"),
-            CharacterSkin.Pink => throw new ArgumentOutOfRangeException(nameof(skin), skin, null),
-            CharacterSkin.Yellow => throw new ArgumentOutOfRangeException(nameof(skin), skin, null),
-            CharacterSkin.Beige => throw new ArgumentOutOfRangeException(nameof(skin), skin, null),
+            CharacterSkin.Pink => AssetId.Parse("15c53ee2-5784-4ec1-bdba-8a0267bd7d18"),
+            CharacterSkin.Yellow => AssetId.Parse("4646d160-4042-4c75-b09b-97f8a86b2196"),
+            CharacterSkin.Beige => AssetId.Parse("a5a2e083-394a-4a6e-8098-cb0f827f2b40"),
             _ => throw new ArgumentOutOfRangeException(nameof(skin), skin, null)
         };
         spriteAnimationComponent.AddAnimation("Walk", _assetStore.GetAsset<SpriteAnimation>(assetId));
