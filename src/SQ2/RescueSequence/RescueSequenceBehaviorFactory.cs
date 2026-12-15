@@ -1,5 +1,4 @@
-﻿using System.IO;
-using Geisha.Engine.Core.SceneModel;
+﻿using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Physics.Systems;
 using SQ2.Core;
 using SQ2.GamePlay.PauseMenu;

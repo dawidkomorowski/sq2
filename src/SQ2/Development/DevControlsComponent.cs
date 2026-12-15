@@ -14,20 +14,23 @@ internal sealed class DevControlsComponent : BehaviorComponent
     private readonly IPhysicsSystem _physicsSystem;
     private readonly IWindowingSystem _windowingSystem;
     private readonly GameSaveService _gameSaveService;
+    private readonly GameStateService _gameStateService;
 
     public DevControlsComponent(Entity entity, ISceneManager sceneManager, IPhysicsSystem physicsSystem,
-        IWindowingSystem windowingSystem, GameSaveService gameSaveService) : base(entity)
+        IWindowingSystem windowingSystem, GameSaveService gameSaveService, GameStateService gameStateService) : base(entity)
     {
         _sceneManager = sceneManager;
         _physicsSystem = physicsSystem;
         _windowingSystem = windowingSystem;
         _gameSaveService = gameSaveService;
+        _gameStateService = gameStateService;
     }
 
     public override void OnStart()
     {
         var inputComponent = Entity.CreateComponent<InputComponent>();
         inputComponent.InputMapping = InputMapping.CreateBuilder()
+            .MapAction("LoadRescueSequence", Key.F1)
             .MapAction("Reload", Key.F5)
             .MapAction("ClearSave", Key.F6)
             .MapAction("Respawn", Key.F8)
@@ -35,11 +38,19 @@ internal sealed class DevControlsComponent : BehaviorComponent
             .MapAction("ToggleDebugPhysics", Key.F12)
             .Build();
 
+        inputComponent.BindAction("LoadRescueSequence", LoadRescueSequence);
         inputComponent.BindAction("Reload", () => { _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.GameWorld); });
         inputComponent.BindAction("ClearSave", _gameSaveService.ClearSave);
         inputComponent.BindAction("Respawn", Respawn);
         inputComponent.BindAction("ToggleFullscreen", ToggleFullscreen);
         inputComponent.BindAction("ToggleDebugPhysics", () => { _physicsSystem.EnableDebugRendering = !_physicsSystem.EnableDebugRendering; });
+    }
+
+    private void LoadRescueSequence()
+    {
+        var playerComponent = Query.GetPlayerComponent(Scene);
+        _gameStateService.CompleteLevel(playerComponent.CoinsCollected);
+        _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.RescueSequence);
     }
 
     private void Respawn()
@@ -61,15 +72,18 @@ internal sealed class DevControlsComponentFactory : ComponentFactory<DevControls
     private readonly IPhysicsSystem _physicsSystem;
     private readonly IWindowingSystem _windowingSystem;
     private readonly GameSaveService _gameSaveService;
+    private readonly GameStateService _gameStateService;
 
     public DevControlsComponentFactory(ISceneManager sceneManager, IPhysicsSystem physicsSystem, IWindowingSystem windowingSystem,
-        GameSaveService gameSaveService)
+        GameSaveService gameSaveService, GameStateService gameStateService)
     {
         _sceneManager = sceneManager;
         _physicsSystem = physicsSystem;
         _windowingSystem = windowingSystem;
         _gameSaveService = gameSaveService;
+        _gameStateService = gameStateService;
     }
 
-    protected override DevControlsComponent CreateComponent(Entity entity) => new(entity, _sceneManager, _physicsSystem, _windowingSystem, _gameSaveService);
+    protected override DevControlsComponent CreateComponent(Entity entity) =>
+        new(entity, _sceneManager, _physicsSystem, _windowingSystem, _gameSaveService, _gameStateService);
 }
