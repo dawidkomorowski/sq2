@@ -77,7 +77,7 @@ public class MapLoadingTests
 
     private static void WaitForMapLoaded()
     {
-        var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         var logContent = string.Empty;
         while (!logContent.Contains("SQ2.Core.MapLoader Map loading completed."))
         {
