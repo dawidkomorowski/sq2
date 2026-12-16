@@ -50,8 +50,8 @@ internal sealed class LevelSummaryAnimationComponent : BehaviorComponent
             return;
         }
 
-        var start = new Vector2(-250, 25);
-        var end = new Vector2(250, 25);
+        var start = new Vector2(-300, 25);
+        var end = new Vector2(300, 25);
 
         var transform = CharacterGroup.GetComponent<Transform2DComponent>();
         transform.Translation = Vector2.Lerp(start, end, alpha);

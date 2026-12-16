@@ -63,6 +63,20 @@ internal sealed class LevelSummaryBehaviorFactory : ISceneBehaviorFactory
             var playerCharacter = CreateCharacter(AssetId.Parse("d7a11945-11f6-41a3-90fb-46dae40c6c56"));
             playerCharacter.Parent = characterGroup;
 
+            var rescuedCharacter1 = CreateCharacter(AssetId.Parse("29198879-8fa2-49b5-bba8-e33da22b9741"));
+            rescuedCharacter1.Parent = characterGroup;
+
+            var rescuedCharacter2 = CreateCharacter(AssetId.Parse("15c53ee2-5784-4ec1-bdba-8a0267bd7d18"));
+            rescuedCharacter2.Parent = characterGroup;
+
+            var rescuedCharacter3 = CreateCharacter(AssetId.Parse("4646d160-4042-4c75-b09b-97f8a86b2196"));
+            rescuedCharacter3.Parent = characterGroup;
+
+            var rescuedCharacter4 = CreateCharacter(AssetId.Parse("a5a2e083-394a-4a6e-8098-cb0f827f2b40"));
+            rescuedCharacter4.Parent = characterGroup;
+
+            ConfigureCharacters(characterGroup);
+
             var coinInfoEntity = CreateCoinInfo(completedLevelInfo.CollectedCoins);
             var diamondInfoEntity = CreateDiamondInfo(completedLevelInfo.HasDiamond, completedLevelInfo.IsDiamondCollected);
 
@@ -85,6 +99,27 @@ internal sealed class LevelSummaryBehaviorFactory : ISceneBehaviorFactory
             spriteAnimationComponent.PlaybackSpeed = 3;
             spriteAnimationComponent.PlayAnimation("Walk");
             return characterEntity;
+        }
+
+        private static void ConfigureCharacters(Entity characterGroup)
+        {
+            const double spacing = 30;
+            var count = characterGroup.Children.Count;
+            var xPos = (count - 1) * spacing * 0.5 * -1;
+
+            const double animationOffset = 0.25;
+            var animationPosition = 0d;
+
+            foreach (var character in characterGroup.Children)
+            {
+                var transform = character.GetComponent<Transform2DComponent>();
+                transform.Translation = new Vector2(xPos, 0);
+                xPos += spacing;
+
+                var animation = character.GetComponent<SpriteAnimationComponent>();
+                animation.Position = animationPosition;
+                animationPosition += animationOffset;
+            }
         }
 
         private Entity CreateCoinInfo(int collectedCoins)
