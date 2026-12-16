@@ -17,7 +17,7 @@ internal sealed class LevelSummaryAnimationComponent : BehaviorComponent
         _sceneManager = sceneManager;
     }
 
-    public Entity? PlayerCharacter { get; set; }
+    public Entity? CharacterGroup { get; set; }
     public Entity? CoinInfo { get; set; }
     public Entity? DiamondInfo { get; set; }
 
@@ -38,22 +38,22 @@ internal sealed class LevelSummaryAnimationComponent : BehaviorComponent
             return;
         }
 
-        AnimatePlayerCharacter(alpha);
+        AnimateCharacters(alpha);
         AnimateCoinInfo(alpha);
         AnimateDiamondInfo(alpha);
     }
 
-    private void AnimatePlayerCharacter(double alpha)
+    private void AnimateCharacters(double alpha)
     {
-        if (PlayerCharacter is null)
+        if (CharacterGroup is null)
         {
             return;
         }
 
-        var start = new Vector2(-250, 25);
-        var end = new Vector2(250, 25);
+        var start = new Vector2(-300, 25);
+        var end = new Vector2(300, 25);
 
-        var transform = PlayerCharacter.GetComponent<Transform2DComponent>();
+        var transform = CharacterGroup.GetComponent<Transform2DComponent>();
         transform.Translation = Vector2.Lerp(start, end, alpha);
         transform.Scale = new Vector2(-1, 1);
     }

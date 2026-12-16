@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="150" height="150" tilewidth="18" tileheight="18" infinite="0" nextlayerid="8" nextobjectid="908">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="150" height="150" tilewidth="18" tileheight="18" infinite="0" nextlayerid="8" nextobjectid="908">
  <properties>
   <property name="Background" propertytype="Background" value="Winter"/>
  </properties>
@@ -961,7 +961,7 @@
   </object>
  </objectgroup>
  <objectgroup id="2" name="GamePlayObjects">
-  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="904.313" y="2081.4">
+  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="2240.81" y="1897.65">
    <point/>
   </object>
   <object id="529" type="Diamond" gid="68" x="1590.65" y="1845.2" width="18" height="18">

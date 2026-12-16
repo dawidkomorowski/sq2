@@ -5,6 +5,7 @@ using Geisha.Engine.Physics.Systems;
 using Geisha.Engine.Windowing;
 using SQ2.Core;
 using SQ2.GamePlay.Common;
+using SQ2.GamePlay.Player;
 
 namespace SQ2.Development;
 
@@ -31,6 +32,7 @@ internal sealed class DevControlsComponent : BehaviorComponent
         var inputComponent = Entity.CreateComponent<InputComponent>();
         inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction("LoadRescueSequence", Key.F1)
+            .MapAction("CompleteLevel", Key.F2)
             .MapAction("Reload", Key.F5)
             .MapAction("ClearSave", Key.F6)
             .MapAction("Respawn", Key.F8)
@@ -39,6 +41,7 @@ internal sealed class DevControlsComponent : BehaviorComponent
             .Build();
 
         inputComponent.BindAction("LoadRescueSequence", LoadRescueSequence);
+        inputComponent.BindAction("CompleteLevel", CompleteLevel);
         inputComponent.BindAction("Reload", () => { _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.GameWorld); });
         inputComponent.BindAction("ClearSave", _gameSaveService.ClearSave);
         inputComponent.BindAction("Respawn", Respawn);
@@ -51,6 +54,13 @@ internal sealed class DevControlsComponent : BehaviorComponent
         var playerComponent = Query.GetPlayerComponent(Scene);
         _gameStateService.CompleteLevel(playerComponent.CoinsCollected);
         _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.RescueSequence);
+    }
+
+    private void CompleteLevel()
+    {
+        var playerComponent = Query.GetPlayerComponent(Scene);
+        _gameStateService.CompleteLevel(playerComponent.CoinsCollected);
+        _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.LevelSummary);
     }
 
     private void Respawn()
