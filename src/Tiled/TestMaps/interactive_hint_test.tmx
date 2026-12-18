@@ -34,7 +34,7 @@
    <point/>
   </object>
   <object id="6" type="Metadata" x="108" y="108" width="144" height="108"/>
-  <object id="7" name="Hint" type="InteractiveHint" x="90" y="90" width="180" height="54">
+  <object id="7" name="Hint" type="InteractiveHint" x="72" y="126" width="216" height="54">
    <properties>
     <property name="TriggerArea" type="object" value="6"/>
    </properties>

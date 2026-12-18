@@ -12,6 +12,7 @@ using SQ2.GamePlay.Boss.Worm;
 using SQ2.GamePlay.Collectibles;
 using SQ2.GamePlay.Common;
 using SQ2.GamePlay.Enemies;
+using SQ2.GamePlay.Hints;
 using SQ2.GamePlay.LevelGeometry;
 using SQ2.GamePlay.PauseMenu;
 using SQ2.GamePlay.Player;
@@ -144,6 +145,8 @@ internal class SQ2Game : Game
         componentsRegistry.RegisterComponentFactory<FishEnemyComponentFactory>();
         componentsRegistry.RegisterComponentFactory<BatEnemyComponentFactory>();
         componentsRegistry.RegisterComponentFactory<Bat2EnemyComponentFactory>();
+        // Hints
+        componentsRegistry.RegisterComponentFactory<InteractiveHintComponentFactory>();
         // Level Geometry
         componentsRegistry.RegisterComponentFactory<WaterDeepComponentFactory>();
         componentsRegistry.RegisterComponentFactory<SpikesComponentFactory>();

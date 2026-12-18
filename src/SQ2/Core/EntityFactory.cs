@@ -19,6 +19,7 @@ using SQ2.GamePlay.Boss.Worm;
 using SQ2.GamePlay.Collectibles;
 using SQ2.GamePlay.Common;
 using SQ2.GamePlay.Enemies;
+using SQ2.GamePlay.Hints;
 using SQ2.GamePlay.LevelGeometry;
 using SQ2.GamePlay.Player;
 using SQ2.MainMenu;
@@ -1252,6 +1253,26 @@ internal sealed class EntityFactory
         coinIconSpriteRenderer.SortingLayerName = GlobalSettings.SortingLayers.Hud;
         coinIconSpriteRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
 
+        return entity;
+    }
+
+    public Entity CreateInteractiveHint(Scene scene, Vector2 position, Vector2 size, string text)
+    {
+        var entity = scene.CreateEntity();
+        entity.CreateComponent<InteractiveHintComponent>();
+        var transform2DComponent = entity.CreateComponent<Transform2DComponent>();
+        transform2DComponent.Translation = position;
+        var textRendererComponent = entity.CreateComponent<TextRendererComponent>();
+        textRendererComponent.SortingLayerName = GlobalSettings.SortingLayers.Hud;
+        textRendererComponent.Text = text;
+        textRendererComponent.TextAlignment = TextAlignment.Center;
+        textRendererComponent.ParagraphAlignment = ParagraphAlignment.Center;
+        textRendererComponent.MaxWidth = size.X;
+        textRendererComponent.MaxHeight = size.Y;
+        textRendererComponent.Pivot = new Vector2(0, 0);
+        textRendererComponent.FontSize = FontSize.FromDips(10);
+        textRendererComponent.Color = Color.White;
+        textRendererComponent.FontFamilyName = GlobalSettings.Font;
         return entity;
     }
 }

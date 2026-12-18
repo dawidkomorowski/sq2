@@ -465,6 +465,13 @@ internal sealed class MapLoader
                     _entityFactory.CreateGreenEnemy(scene, position, initialMovementDirection, requireActivation: true, activationGroupId, minX, maxX);
                     break;
                 }
+                case "InteractiveHint" when tiledObject is TiledObject.Text textObject:
+                {
+                    var position = objectPosition + tileCenterOffset;
+                    var size = new Vector2(textObject.Width, textObject.Height);
+                    _entityFactory.CreateInteractiveHint(scene, position, size, textObject.Content);
+                    break;
+                }
                 case "KeyGate" when tiledObject is TiledObject.Tile:
                 {
                     var position = objectPosition + tileCenterOffset;
