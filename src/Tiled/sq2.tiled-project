@@ -459,6 +459,24 @@
             ]
         },
         {
+            "color": "#ff00ff00",
+            "drawFill": true,
+            "id": 41,
+            "members": [
+                {
+                    "name": "TriggerArea",
+                    "type": "object",
+                    "value": 0
+                }
+            ],
+            "name": "InteractiveHint",
+            "type": "class",
+            "useAs": [
+                "object",
+                "project"
+            ]
+        },
+        {
             "color": "#ffa0a0a4",
             "drawFill": true,
             "id": 38,

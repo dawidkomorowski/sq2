@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="63" height="20" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="5">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="63" height="20" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="8">
  <properties>
   <property name="Background" propertytype="Background" value="Default"/>
  </properties>
@@ -32,6 +32,13 @@
  <objectgroup id="2" name="GamePlayObjects">
   <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="43.5329" y="205.023">
    <point/>
+  </object>
+  <object id="6" type="Metadata" x="108" y="108" width="144" height="108"/>
+  <object id="7" name="Hint" type="InteractiveHint" x="90" y="90" width="180" height="54">
+   <properties>
+    <property name="TriggerArea" type="object" value="6"/>
+   </properties>
+   <text halign="center" valign="center">Test single line hint</text>
   </object>
  </objectgroup>
 </map>
