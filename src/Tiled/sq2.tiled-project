@@ -10,6 +10,16 @@
             "shortcut": "F5",
             "showOutput": true,
             "workingDirectory": "%executablepath"
+        },
+        {
+            "arguments": "--map-file %mapfile",
+            "command": "C:/GitRepos/sq2/src/SQ2/bin/Release/net6.0-windows/win-x64/SQ2.exe",
+            "enabled": true,
+            "name": "Run Release",
+            "saveBeforeExecute": true,
+            "shortcut": "F6",
+            "showOutput": true,
+            "workingDirectory": "%executablepath"
         }
     ],
     "compatibilityVersion": 1100,
