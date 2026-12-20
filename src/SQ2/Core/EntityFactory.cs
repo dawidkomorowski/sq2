@@ -1262,8 +1262,19 @@ internal sealed class EntityFactory
         entity.CreateComponent<InteractiveHintComponent>();
         var transform2DComponent = entity.CreateComponent<Transform2DComponent>();
         transform2DComponent.Translation = position;
-        var textRendererComponent = entity.CreateComponent<TextRendererComponent>();
-        textRendererComponent.SortingLayerName = GlobalSettings.SortingLayers.Hud;
+
+        var backgroundEntity = entity.CreateChildEntity();
+        var backgroundTransform = backgroundEntity.CreateComponent<Transform2DComponent>();
+        backgroundTransform.Translation = new Vector2(size.X, -size.Y) * 0.5;
+        var rectangleRendererComponent = backgroundEntity.CreateComponent<RectangleRendererComponent>();
+        rectangleRendererComponent.Color = Color.FromArgb(128, 128, 128, 128);
+        rectangleRendererComponent.FillInterior = true;
+        rectangleRendererComponent.Dimensions = size;
+        rectangleRendererComponent.OrderInLayer = -2;
+
+        var textEntity = entity.CreateChildEntity();
+        textEntity.CreateComponent<Transform2DComponent>();
+        var textRendererComponent = textEntity.CreateComponent<TextRendererComponent>();
         textRendererComponent.Text = text;
         textRendererComponent.TextAlignment = TextAlignment.Center;
         textRendererComponent.ParagraphAlignment = ParagraphAlignment.Center;
@@ -1273,6 +1284,7 @@ internal sealed class EntityFactory
         textRendererComponent.FontSize = FontSize.FromDips(10);
         textRendererComponent.Color = Color.White;
         textRendererComponent.FontFamilyName = GlobalSettings.Font;
+        textRendererComponent.OrderInLayer = -1;
         return entity;
     }
 }
