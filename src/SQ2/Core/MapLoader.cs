@@ -469,7 +469,8 @@ internal sealed class MapLoader
                 {
                     var position = objectPosition + tileCenterOffset;
                     var size = new Vector2(textObject.Width, textObject.Height);
-                    _entityFactory.CreateInteractiveHint(scene, position, size, textObject.Content);
+                    var triggerArea = GetAABB2D(tiledObject, "TriggerArea", objectLayer);
+                    _entityFactory.CreateInteractiveHint(scene, position, size, textObject.Content, triggerArea);
                     break;
                 }
                 case "KeyGate" when tiledObject is TiledObject.Tile:

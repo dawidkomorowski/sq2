@@ -1256,10 +1256,11 @@ internal sealed class EntityFactory
         return entity;
     }
 
-    public Entity CreateInteractiveHint(Scene scene, Vector2 position, Vector2 size, string text)
+    public Entity CreateInteractiveHint(Scene scene, Vector2 position, Vector2 size, string text, AABB2D triggerArea)
     {
         var entity = scene.CreateEntity();
-        entity.CreateComponent<InteractiveHintComponent>();
+        var interactiveHintComponent = entity.CreateComponent<InteractiveHintComponent>();
+        interactiveHintComponent.TriggerArea = triggerArea;
         var transform2DComponent = entity.CreateComponent<Transform2DComponent>();
         transform2DComponent.Translation = position;
 
