@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="63" height="20" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="8">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="63" height="20" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="10">
  <properties>
   <property name="Background" propertytype="Background" value="Default"/>
  </properties>
@@ -34,11 +34,18 @@
    <point/>
   </object>
   <object id="6" type="Metadata" x="108" y="108" width="144" height="108"/>
-  <object id="7" name="Hint" type="InteractiveHint" x="72" y="144" width="216" height="18">
+  <object id="7" name="Hint" type="InteractiveHint" x="36" y="108" width="272.667" height="36">
    <properties>
     <property name="TriggerArea" type="object" value="6"/>
    </properties>
-   <text halign="center" valign="center">Test single line hint</text>
+   <text halign="center" valign="center">Test single line hint for Dominik</text>
+  </object>
+  <object id="8" type="Metadata" x="162" y="108" width="198" height="108"/>
+  <object id="9" name="Hint" type="InteractiveHint" x="180" y="152.667" width="258.667" height="34">
+   <properties>
+    <property name="TriggerArea" type="object" value="8"/>
+   </properties>
+   <text halign="center" valign="center">Hint 2 is here (secret coin guy)</text>
   </object>
  </objectgroup>
 </map>
