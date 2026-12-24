@@ -1268,15 +1268,6 @@ internal sealed class EntityFactory
         var transform2DComponent = entity.CreateComponent<Transform2DComponent>();
         transform2DComponent.Translation = position;
 
-        var backgroundEntity = entity.CreateChildEntity();
-        var backgroundTransform = backgroundEntity.CreateComponent<Transform2DComponent>();
-        backgroundTransform.Translation = new Vector2(size.X, -size.Y) * 0.5;
-        var rectangleRendererComponent = backgroundEntity.CreateComponent<RectangleRendererComponent>();
-        rectangleRendererComponent.Color = Color.FromArgb(128, 128, 128, 128);
-        rectangleRendererComponent.FillInterior = true;
-        rectangleRendererComponent.Dimensions = size;
-        rectangleRendererComponent.OrderInLayer = -2;
-
         var textEntity = entity.CreateChildEntity();
         textEntity.CreateComponent<Transform2DComponent>();
         var textRendererComponent = textEntity.CreateComponent<TextRendererComponent>();
@@ -1291,6 +1282,10 @@ internal sealed class EntityFactory
         textRendererComponent.FontFamilyName = GlobalSettings.Font;
         textRendererComponent.OrderInLayer = -1;
 
+        interactiveHintComponent.TextRenderer = textRendererComponent;
+
+        var bounds = textRendererComponent.BoundingRectangle;
+
         var inputPromptEntity = scene.CreateEntity();
         var inputPromptTransform = inputPromptEntity.CreateComponent<Transform2DComponent>();
         inputPromptTransform.Translation = inputPromptPosition;
@@ -1301,7 +1296,23 @@ internal sealed class EntityFactory
             spriteRenderer.OrderInLayer = -1;
             spriteRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
             spriteRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("e14b94b1-bec7-48fd-b82e-a875588757dd"));
+
+            bounds = new AxisAlignedRectangle(new[] { bounds, spriteRenderer.BoundingRectangle });
         }
+
+        var margin = new Vector2(10, 10);
+        bounds = new AxisAlignedRectangle(bounds.Center, bounds.Dimensions + margin);
+
+        var backgroundEntity = scene.CreateEntity();
+        var backgroundTransform = backgroundEntity.CreateComponent<Transform2DComponent>();
+        backgroundTransform.Translation = bounds.Center;
+        var rectangleRendererComponent = backgroundEntity.CreateComponent<RectangleRendererComponent>();
+        rectangleRendererComponent.Color = Color.FromArgb(128, 128, 128, 128);
+        rectangleRendererComponent.FillInterior = true;
+        rectangleRendererComponent.Dimensions = bounds.Dimensions;
+        rectangleRendererComponent.OrderInLayer = -2;
+
+        interactiveHintComponent.BackgroundRenderer = rectangleRendererComponent;
 
         return entity;
     }

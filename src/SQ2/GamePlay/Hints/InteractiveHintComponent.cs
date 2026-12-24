@@ -12,8 +12,6 @@ namespace SQ2.GamePlay.Hints;
 internal sealed class InteractiveHintComponent : BehaviorComponent
 {
     private RectangleColliderComponent _playerCollider = null!;
-    private RectangleRendererComponent _backgroundRenderer = null!;
-    private TextRendererComponent _textRenderer = null!;
     private Color _backgroundColor;
     private Color _textColor;
     private double _currentOpacity;
@@ -23,15 +21,18 @@ internal sealed class InteractiveHintComponent : BehaviorComponent
     {
     }
 
+    public RectangleRendererComponent? BackgroundRenderer { get; set; }
+    public TextRendererComponent? TextRenderer { get; set; }
     public AABB2D TriggerArea { get; set; }
 
     public override void OnStart()
     {
+        if (BackgroundRenderer is null) return;
+        if (TextRenderer is null) return;
+
         _playerCollider = Query.GetPlayerColliderComponent(Scene);
-        _backgroundRenderer = Entity.Children[0].GetComponent<RectangleRendererComponent>();
-        _textRenderer = Entity.Children[1].GetComponent<TextRendererComponent>();
-        _backgroundColor = _backgroundRenderer.Color;
-        _textColor = _textRenderer.Color;
+        _backgroundColor = BackgroundRenderer.Color;
+        _textColor = TextRenderer.Color;
     }
 
     public override void OnUpdate(in TimeStep timeStep)
@@ -56,14 +57,17 @@ internal sealed class InteractiveHintComponent : BehaviorComponent
 
     private void SetOpacity(double opacity)
     {
-        _backgroundRenderer.Color = Color.FromArgb(
+        if (BackgroundRenderer is null) return;
+        if (TextRenderer is null) return;
+
+        BackgroundRenderer.Color = Color.FromArgb(
             opacity * _backgroundColor.DoubleA,
             _backgroundColor.DoubleR,
             _backgroundColor.DoubleG,
             _backgroundColor.DoubleB
         );
 
-        _textRenderer.Color = Color.FromArgb(
+        TextRenderer.Color = Color.FromArgb(
             opacity * _textColor.DoubleA,
             _textColor.DoubleR,
             _textColor.DoubleG,
