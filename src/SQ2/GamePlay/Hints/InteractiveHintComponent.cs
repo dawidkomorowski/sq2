@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Geisha.Engine.Core;
 using Geisha.Engine.Core.Components;
 using Geisha.Engine.Core.Math;
@@ -12,6 +13,7 @@ namespace SQ2.GamePlay.Hints;
 internal sealed class InteractiveHintComponent : BehaviorComponent
 {
     private RectangleColliderComponent _playerCollider = null!;
+    private List<SpriteRendererComponent> _inputPromptRenderers = new();
     private Color _backgroundColor;
     private Color _textColor;
     private double _currentOpacity;
@@ -23,6 +25,7 @@ internal sealed class InteractiveHintComponent : BehaviorComponent
 
     public RectangleRendererComponent? BackgroundRenderer { get; set; }
     public TextRendererComponent? TextRenderer { get; set; }
+    public Entity? InputPromptEntity { get; set; }
     public AABB2D TriggerArea { get; set; }
 
     public override void OnStart()
@@ -33,6 +36,17 @@ internal sealed class InteractiveHintComponent : BehaviorComponent
         _playerCollider = Query.GetPlayerColliderComponent(Scene);
         _backgroundColor = BackgroundRenderer.Color;
         _textColor = TextRenderer.Color;
+
+        if (InputPromptEntity is not null)
+        {
+            foreach (var entity in InputPromptEntity.GetChildrenRecursivelyIncludingRoot())
+            {
+                if (entity.HasComponent<SpriteRendererComponent>())
+                {
+                    _inputPromptRenderers.Add(entity.GetComponent<SpriteRendererComponent>());
+                }
+            }
+        }
     }
 
     public override void OnUpdate(in TimeStep timeStep)
@@ -73,6 +87,11 @@ internal sealed class InteractiveHintComponent : BehaviorComponent
             _textColor.DoubleG,
             _textColor.DoubleB
         );
+
+        foreach (var spriteRenderer in _inputPromptRenderers)
+        {
+            spriteRenderer.Opacity = opacity;
+        }
     }
 }
 

@@ -468,7 +468,7 @@ internal sealed class MapLoader
                 }
                 case "InteractiveHint" when tiledObject is TiledObject.Text textObject:
                 {
-                    var position = objectPosition + tileCenterOffset;
+                    var position = GetWorldCoordinates(tiledObject);
                     var size = new Vector2(textObject.Width, textObject.Height);
                     var triggerArea = GetAABB2D(tiledObject, "TriggerArea", objectLayer);
                     var inputPromptPosition = GetPoint(tiledObject, "InputPromptPosition", objectLayer);

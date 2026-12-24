@@ -1287,6 +1287,8 @@ internal sealed class EntityFactory
         var bounds = textRendererComponent.BoundingRectangle;
 
         var inputPromptEntity = scene.CreateEntity();
+        interactiveHintComponent.InputPromptEntity = inputPromptEntity;
+
         var inputPromptTransform = inputPromptEntity.CreateComponent<Transform2DComponent>();
         inputPromptTransform.Translation = inputPromptPosition;
 
