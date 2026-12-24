@@ -459,10 +459,32 @@
             ]
         },
         {
+            "id": 42,
+            "name": "InputPrompt",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "None",
+                "Movement"
+            ],
+            "valuesAsFlags": false
+        },
+        {
             "color": "#ff00ff00",
             "drawFill": true,
             "id": 41,
             "members": [
+                {
+                    "name": "InputPrompt",
+                    "propertyType": "InputPrompt",
+                    "type": "string",
+                    "value": "None"
+                },
+                {
+                    "name": "InputPromptPosition",
+                    "type": "object",
+                    "value": 0
+                },
                 {
                     "name": "TriggerArea",
                     "type": "object",

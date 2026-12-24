@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="120" height="20" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="16">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="120" height="20" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="19">
  <properties>
   <property name="Background" propertytype="Background" value="Default"/>
  </properties>
@@ -30,7 +30,7 @@
 </data>
  </layer>
  <objectgroup id="2" name="GamePlayObjects">
-  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="43.5329" y="205.023">
+  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="1465.53" y="207.023">
    <point/>
   </object>
   <object id="6" type="Metadata" x="108" y="108" width="144" height="108"/>
@@ -68,6 +68,18 @@ Here is a second line</text>
     <property name="TriggerArea" type="object" value="14"/>
    </properties>
    <text halign="center" valign="center">Overlapping hint 2</text>
+  </object>
+  <object id="16" type="Metadata" x="1530" y="108" width="144" height="108"/>
+  <object id="17" name="Hint" type="InteractiveHint" x="1476" y="126" width="252" height="36">
+   <properties>
+    <property name="InputPrompt" propertytype="InputPrompt" value="Movement"/>
+    <property name="InputPromptPosition" type="object" value="18"/>
+    <property name="TriggerArea" type="object" value="16"/>
+   </properties>
+   <text halign="center" valign="center">Input prompts</text>
+  </object>
+  <object id="18" type="Metadata" x="1602" y="180">
+   <point/>
   </object>
  </objectgroup>
 </map>
