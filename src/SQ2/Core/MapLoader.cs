@@ -10,6 +10,7 @@ using NLog;
 using SQ2.GamePlay.Boss.Bat;
 using SQ2.GamePlay.Boss.Worm;
 using SQ2.GamePlay.Common;
+using SQ2.GamePlay.Hints;
 using SQ2.GamePlay.Player;
 using SQ2.RescueSequence;
 
@@ -470,7 +471,23 @@ internal sealed class MapLoader
                     var position = objectPosition + tileCenterOffset;
                     var size = new Vector2(textObject.Width, textObject.Height);
                     var triggerArea = GetAABB2D(tiledObject, "TriggerArea", objectLayer);
-                    _entityFactory.CreateInteractiveHint(scene, position, size, textObject.Content, triggerArea);
+                    var inputPromptPosition = GetPoint(tiledObject, "InputPromptPosition", objectLayer);
+                    var inputPrompt = InputPrompt.None;
+                    if (tiledObject.Properties.TryGetProperty("InputPrompt", out var inputPromptProperty))
+                    {
+                        inputPrompt = Enum.Parse<InputPrompt>(inputPromptProperty.StringValue);
+                    }
+
+                    _entityFactory.CreateInteractiveHint
+                    (
+                        scene,
+                        position,
+                        size,
+                        textObject.Content,
+                        triggerArea,
+                        inputPromptPosition,
+                        inputPrompt
+                    );
                     break;
                 }
                 case "KeyGate" when tiledObject is TiledObject.Tile:

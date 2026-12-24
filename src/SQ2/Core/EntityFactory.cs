@@ -1256,7 +1256,11 @@ internal sealed class EntityFactory
         return entity;
     }
 
-    public Entity CreateInteractiveHint(Scene scene, Vector2 position, Vector2 size, string text, AABB2D triggerArea)
+    public Entity CreateInteractiveHint
+    (
+        Scene scene, Vector2 position, Vector2 size, string text, AABB2D triggerArea,
+        Vector2 inputPromptPosition, InputPrompt inputPrompt
+    )
     {
         var entity = scene.CreateEntity();
         var interactiveHintComponent = entity.CreateComponent<InteractiveHintComponent>();
@@ -1286,6 +1290,19 @@ internal sealed class EntityFactory
         textRendererComponent.Color = Color.White;
         textRendererComponent.FontFamilyName = GlobalSettings.Font;
         textRendererComponent.OrderInLayer = -1;
+
+        var inputPromptEntity = scene.CreateEntity();
+        var inputPromptTransform = inputPromptEntity.CreateComponent<Transform2DComponent>();
+        inputPromptTransform.Translation = inputPromptPosition;
+
+        if (inputPrompt is InputPrompt.Movement)
+        {
+            var spriteRenderer = inputPromptEntity.CreateComponent<SpriteRendererComponent>();
+            spriteRenderer.OrderInLayer = -1;
+            spriteRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+            spriteRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("e14b94b1-bec7-48fd-b82e-a875588757dd"));
+        }
+
         return entity;
     }
 }
