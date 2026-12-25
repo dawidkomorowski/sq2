@@ -1324,13 +1324,25 @@ internal sealed class EntityFactory
     {
         var entity = parent.CreateChildEntity();
 
-        var inputPromptTransform = entity.CreateComponent<Transform2DComponent>();
-        inputPromptTransform.Translation = position;
+        var transform = entity.CreateComponent<Transform2DComponent>();
+        transform.Translation = position;
 
-        var spriteRenderer = entity.CreateComponent<SpriteRendererComponent>();
-        spriteRenderer.OrderInLayer = -1;
-        spriteRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
-        spriteRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("e14b94b1-bec7-48fd-b82e-a875588757dd"));
+        var lstickEntity = entity.CreateChildEntity();
+        var lstickTransform = lstickEntity.CreateComponent<Transform2DComponent>();
+        lstickTransform.Translation = new Vector2(-20, 0);
+
+        var lstickRenderer = lstickEntity.CreateComponent<SpriteRendererComponent>();
+        lstickRenderer.OrderInLayer = -1;
+        lstickRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        lstickRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("6cfc25af-4070-46c1-81bc-f22d147c1f4f"));
+
+        var dpadEntity = entity.CreateChildEntity();
+        var dpadTransform = dpadEntity.CreateComponent<Transform2DComponent>();
+
+        var dpadRenderer = dpadEntity.CreateComponent<SpriteRendererComponent>();
+        dpadRenderer.OrderInLayer = -1;
+        dpadRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        dpadRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("e14b94b1-bec7-48fd-b82e-a875588757dd"));
 
         return entity;
     }
