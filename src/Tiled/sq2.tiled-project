@@ -465,7 +465,8 @@
             "type": "enum",
             "values": [
                 "None",
-                "Movement"
+                "Movement",
+                "Jump"
             ],
             "valuesAsFlags": false
         },

@@ -3,5 +3,6 @@
 internal enum InputPrompt
 {
     None,
-    Movement
+    Movement,
+    Jump
 }

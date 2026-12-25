@@ -1289,9 +1289,18 @@ internal sealed class EntityFactory
         var inputPromptEntity = scene.CreateEntity();
         interactiveHintComponent.InputPromptEntity = inputPromptEntity;
 
-        if (inputPrompt is InputPrompt.Movement)
+        switch (inputPrompt)
         {
-            CreateMovementInputPrompt(inputPromptEntity, inputPromptPosition);
+            case InputPrompt.Movement:
+                CreateMovementInputPrompt(inputPromptEntity, inputPromptPosition);
+                break;
+            case InputPrompt.Jump:
+                CreateJumpInputPrompt(inputPromptEntity, inputPromptPosition);
+                break;
+            case InputPrompt.None:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(inputPrompt), inputPrompt, null);
         }
 
         foreach (var e in inputPromptEntity.GetChildrenRecursivelyIncludingRoot())
@@ -1376,6 +1385,57 @@ internal sealed class EntityFactory
         rightRenderer.OrderInLayer = -1;
         rightRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
         rightRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("b6e1f89c-8b3a-497f-95ef-2d19095c03c5"));
+
+        return entity;
+    }
+
+    private Entity CreateJumpInputPrompt(Entity parent, Vector2 position)
+    {
+        var entity = parent.CreateChildEntity();
+
+        var transform = entity.CreateComponent<Transform2DComponent>();
+        transform.Translation = position;
+
+        var faceBottomEntity = entity.CreateChildEntity();
+        var faceBottomTransform = faceBottomEntity.CreateComponent<Transform2DComponent>();
+        faceBottomTransform.Translation = new Vector2(-30, 0);
+        var faceBottomRenderer = faceBottomEntity.CreateComponent<SpriteRendererComponent>();
+        faceBottomRenderer.OrderInLayer = -1;
+        faceBottomRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        faceBottomRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("92129b41-b67a-469a-ade0-89716a6c0ff8"));
+
+        var separatorEntity = entity.CreateChildEntity();
+        var separatorTransform = separatorEntity.CreateComponent<Transform2DComponent>();
+        separatorTransform.Translation = new Vector2(-15, 0);
+        separatorTransform.Rotation = Angle.DegreesToRadians(90);
+        var separatorRenderer = separatorEntity.CreateComponent<SpriteRendererComponent>();
+        separatorRenderer.OrderInLayer = -1;
+        separatorRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        separatorRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("9ea98734-2382-46e4-83db-dbfdb74a6dc7"));
+
+        var spaceLeftEntity = entity.CreateChildEntity();
+        var spaceLeftTransform = spaceLeftEntity.CreateComponent<Transform2DComponent>();
+        spaceLeftTransform.Translation = new Vector2(0, 0);
+        var spaceLeftRenderer = spaceLeftEntity.CreateComponent<SpriteRendererComponent>();
+        spaceLeftRenderer.OrderInLayer = -1;
+        spaceLeftRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        spaceLeftRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("33710b98-835e-4c57-8d63-327864044d58"));
+
+        var spaceMiddleEntity = entity.CreateChildEntity();
+        var spaceMiddleTransform = spaceMiddleEntity.CreateComponent<Transform2DComponent>();
+        spaceMiddleTransform.Translation = new Vector2(16, 0);
+        var spaceMiddleRenderer = spaceMiddleEntity.CreateComponent<SpriteRendererComponent>();
+        spaceMiddleRenderer.OrderInLayer = -1;
+        spaceMiddleRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        spaceMiddleRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("6954a0e6-8e41-4417-a906-f0d8d5a84c72"));
+
+        var spaceRightEntity = entity.CreateChildEntity();
+        var spaceRightTransform = spaceRightEntity.CreateComponent<Transform2DComponent>();
+        spaceRightTransform.Translation = new Vector2(32, 0);
+        var spaceRightRenderer = spaceRightEntity.CreateComponent<SpriteRendererComponent>();
+        spaceRightRenderer.OrderInLayer = -1;
+        spaceRightRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        spaceRightRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("9f1e86c4-93b6-41a4-becc-c58b8254a78d"));
 
         return entity;
     }
