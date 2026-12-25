@@ -1289,17 +1289,18 @@ internal sealed class EntityFactory
         var inputPromptEntity = scene.CreateEntity();
         interactiveHintComponent.InputPromptEntity = inputPromptEntity;
 
-        var inputPromptTransform = inputPromptEntity.CreateComponent<Transform2DComponent>();
-        inputPromptTransform.Translation = inputPromptPosition;
-
         if (inputPrompt is InputPrompt.Movement)
         {
-            var spriteRenderer = inputPromptEntity.CreateComponent<SpriteRendererComponent>();
-            spriteRenderer.OrderInLayer = -1;
-            spriteRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
-            spriteRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("e14b94b1-bec7-48fd-b82e-a875588757dd"));
+            CreateMovementInputPrompt(inputPromptEntity, inputPromptPosition);
+        }
 
-            bounds = new AxisAlignedRectangle(new[] { bounds, spriteRenderer.BoundingRectangle });
+        foreach (var e in inputPromptEntity.GetChildrenRecursivelyIncludingRoot())
+        {
+            if (e.HasComponent<SpriteRendererComponent>())
+            {
+                var spriteRenderer = e.GetComponent<SpriteRendererComponent>();
+                bounds = new AxisAlignedRectangle(new[] { bounds, spriteRenderer.BoundingRectangle });
+            }
         }
 
         var margin = new Vector2(10, 10);
@@ -1315,6 +1316,21 @@ internal sealed class EntityFactory
         rectangleRendererComponent.OrderInLayer = -2;
 
         interactiveHintComponent.BackgroundRenderer = rectangleRendererComponent;
+
+        return entity;
+    }
+
+    private Entity CreateMovementInputPrompt(Entity parent, Vector2 position)
+    {
+        var entity = parent.CreateChildEntity();
+
+        var inputPromptTransform = entity.CreateComponent<Transform2DComponent>();
+        inputPromptTransform.Translation = position;
+
+        var spriteRenderer = entity.CreateComponent<SpriteRendererComponent>();
+        spriteRenderer.OrderInLayer = -1;
+        spriteRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        spriteRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("e14b94b1-bec7-48fd-b82e-a875588757dd"));
 
         return entity;
     }
