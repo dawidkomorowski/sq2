@@ -1297,6 +1297,9 @@ internal sealed class EntityFactory
             case InputPrompt.Jump:
                 CreateJumpInputPrompt(inputPromptEntity, inputPromptPosition);
                 break;
+            case InputPrompt.EnterDoor:
+                CreateEnterDoorInputPrompt(inputPromptEntity, inputPromptPosition);
+                break;
             case InputPrompt.None:
                 break;
             default:
@@ -1413,6 +1416,58 @@ internal sealed class EntityFactory
         separatorRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
         separatorRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("9ea98734-2382-46e4-83db-dbfdb74a6dc7"));
 
+        var spaceLeftEntity = entity.CreateChildEntity();
+        var spaceLeftTransform = spaceLeftEntity.CreateComponent<Transform2DComponent>();
+        spaceLeftTransform.Translation = new Vector2(0, 0);
+        var spaceLeftRenderer = spaceLeftEntity.CreateComponent<SpriteRendererComponent>();
+        spaceLeftRenderer.OrderInLayer = -1;
+        spaceLeftRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        spaceLeftRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("33710b98-835e-4c57-8d63-327864044d58"));
+
+        var spaceMiddleEntity = entity.CreateChildEntity();
+        var spaceMiddleTransform = spaceMiddleEntity.CreateComponent<Transform2DComponent>();
+        spaceMiddleTransform.Translation = new Vector2(16, 0);
+        var spaceMiddleRenderer = spaceMiddleEntity.CreateComponent<SpriteRendererComponent>();
+        spaceMiddleRenderer.OrderInLayer = -1;
+        spaceMiddleRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        spaceMiddleRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("6954a0e6-8e41-4417-a906-f0d8d5a84c72"));
+
+        var spaceRightEntity = entity.CreateChildEntity();
+        var spaceRightTransform = spaceRightEntity.CreateComponent<Transform2DComponent>();
+        spaceRightTransform.Translation = new Vector2(32, 0);
+        var spaceRightRenderer = spaceRightEntity.CreateComponent<SpriteRendererComponent>();
+        spaceRightRenderer.OrderInLayer = -1;
+        spaceRightRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        spaceRightRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("9f1e86c4-93b6-41a4-becc-c58b8254a78d"));
+
+        return entity;
+    }
+
+    private Entity CreateEnterDoorInputPrompt(Entity parent, Vector2 position)
+    {
+        var entity = parent.CreateChildEntity();
+
+        var transform = entity.CreateComponent<Transform2DComponent>();
+        transform.Translation = position;
+
+        var faceLeftEntity = entity.CreateChildEntity();
+        var faceLeftTransform = faceLeftEntity.CreateComponent<Transform2DComponent>();
+        faceLeftTransform.Translation = new Vector2(-30, 0);
+        var faceLeftRenderer = faceLeftEntity.CreateComponent<SpriteRendererComponent>();
+        faceLeftRenderer.OrderInLayer = -1;
+        faceLeftRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        faceLeftRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("f0c111f6-8491-4f6f-91d1-ae5fc4392b0e"));
+
+        var separatorEntity = entity.CreateChildEntity();
+        var separatorTransform = separatorEntity.CreateComponent<Transform2DComponent>();
+        separatorTransform.Translation = new Vector2(-15, 0);
+        separatorTransform.Rotation = Angle.DegreesToRadians(90);
+        var separatorRenderer = separatorEntity.CreateComponent<SpriteRendererComponent>();
+        separatorRenderer.OrderInLayer = -1;
+        separatorRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
+        separatorRenderer.Sprite = _assetStore.GetAsset<Sprite>(AssetId.Parse("9ea98734-2382-46e4-83db-dbfdb74a6dc7"));
+
+        // TODO: Setup "ENTER" key sprites.
         var spaceLeftEntity = entity.CreateChildEntity();
         var spaceLeftTransform = spaceLeftEntity.CreateComponent<Transform2DComponent>();
         spaceLeftTransform.Translation = new Vector2(0, 0);

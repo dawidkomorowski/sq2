@@ -4,5 +4,6 @@ internal enum InputPrompt
 {
     None,
     Movement,
-    Jump
+    Jump,
+    EnterDoor
 }
