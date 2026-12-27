@@ -467,7 +467,8 @@
                 "None",
                 "Movement",
                 "Jump",
-                "EnterDoor"
+                "EnterDoor",
+                "ClimbLadder"
             ],
             "valuesAsFlags": false
         },

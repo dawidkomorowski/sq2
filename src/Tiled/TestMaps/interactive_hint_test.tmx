@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="158" height="20" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="25">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="158" height="20" tilewidth="18" tileheight="18" infinite="0" nextlayerid="3" nextobjectid="28">
  <properties>
   <property name="Background" propertytype="Background" value="Default"/>
  </properties>
@@ -30,7 +30,7 @@
 </data>
  </layer>
  <objectgroup id="2" name="GamePlayObjects">
-  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="1954" y="200">
+  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="2189" y="201">
    <point/>
   </object>
   <object id="6" type="Metadata" x="108" y="108" width="144" height="108"/>
@@ -103,6 +103,18 @@ Here is a second line</text>
    <text halign="center" valign="center">EnterDoor</text>
   </object>
   <object id="24" type="Metadata" x="2070" y="171">
+   <point/>
+  </object>
+  <object id="25" type="Metadata" x="2232" y="108" width="144" height="108"/>
+  <object id="26" name="Hint" type="InteractiveHint" x="2232" y="126" width="144" height="36">
+   <properties>
+    <property name="InputPrompt" propertytype="InputPrompt" value="ClimbLadder"/>
+    <property name="InputPromptPosition" type="object" value="27"/>
+    <property name="TriggerArea" type="object" value="25"/>
+   </properties>
+   <text halign="center" valign="center">ClimbLadder</text>
+  </object>
+  <object id="27" type="Metadata" x="2304" y="171">
    <point/>
   </object>
  </objectgroup>

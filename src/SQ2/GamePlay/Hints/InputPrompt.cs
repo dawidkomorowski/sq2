@@ -5,5 +5,6 @@ internal enum InputPrompt
     None,
     Movement,
     Jump,
-    EnterDoor
+    EnterDoor,
+    ClimbLadder
 }
