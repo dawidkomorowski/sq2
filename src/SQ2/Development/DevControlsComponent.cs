@@ -1,13 +1,16 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using Geisha.Engine.Core.Components;
 using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Input;
 using Geisha.Engine.Physics.Systems;
 using Geisha.Engine.Rendering.Backend;
+using Geisha.Engine.Rendering.Components;
 using Geisha.Engine.Windowing;
 using SQ2.Core;
 using SQ2.GamePlay.Common;
+using SQ2.UI;
 
 namespace SQ2.Development;
 
@@ -46,6 +49,7 @@ internal sealed class DevControlsComponent : BehaviorComponent
             .MapAction("LoadRescueSequence", Key.F1)
             .MapAction("CompleteLevel", Key.F2)
             .MapAction("CaptureScreenshot", Key.F3)
+            .MapAction("HideHUD", Key.F4)
             .MapAction("Reload", Key.F5)
             .MapAction("ClearSave", Key.F6)
             .MapAction("Respawn", Key.F8)
@@ -56,6 +60,7 @@ internal sealed class DevControlsComponent : BehaviorComponent
         inputComponent.BindAction("LoadRescueSequence", LoadRescueSequence);
         inputComponent.BindAction("CompleteLevel", CompleteLevel);
         inputComponent.BindAction("CaptureScreenshot", CaptureScreenshot);
+        inputComponent.BindAction("HideHUD", HideHUD);
         inputComponent.BindAction("Reload", () => { _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.GameWorld); });
         inputComponent.BindAction("ClearSave", _gameSaveService.ClearSave);
         inputComponent.BindAction("Respawn", Respawn);
@@ -85,6 +90,26 @@ internal sealed class DevControlsComponent : BehaviorComponent
         var fileName = $"{DateTime.Now:s}.png".Replace(':', '-');
         using var fileStream = File.OpenWrite(Path.Combine(directory, fileName));
         _renderingBackend.Context2D.CaptureScreenshotAsPng(fileStream);
+    }
+
+    private void HideHUD()
+    {
+        var uiRoot = Scene.AllEntities.Single(e => e.Name == GlobalSettings.SpecialEntities.UIRoot);
+
+        foreach (var entity in uiRoot.GetChildrenRecursivelyIncludingRoot())
+        {
+            if (entity.HasComponent<SpriteRendererComponent>())
+            {
+                var renderer = entity.GetComponent<SpriteRendererComponent>();
+                renderer.Visible = !renderer.Visible;
+            }
+
+            if (entity.HasComponent<NumberRendererComponent>())
+            {
+                var renderer = entity.GetComponent<NumberRendererComponent>();
+                renderer.Visible = !renderer.Visible;
+            }
+        }
     }
 
     private void Respawn()

@@ -51,9 +51,9 @@ internal class SQ2Game : Game
                     "ProximityActivationSystem",
                     "RespawnSystem"
                 },
-                ShowFps = true,
-                ShowRootEntitiesCount = true,
-                ShowAllEntitiesCount = true,
+                ShowFps = DevConfig.ShowPerfStats,
+                ShowRootEntitiesCount = DevConfig.ShowPerfStats,
+                ShowAllEntitiesCount = DevConfig.ShowPerfStats,
                 ShowGameLoopStatistics = false,
                 FixedUpdatesPerSecond = 60, // Game logic is tuned for 60 FPS, changing this may cause issues with gameplay and physics.
                 FixedUpdatesPerFrameLimit = 5

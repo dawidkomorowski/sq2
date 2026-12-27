@@ -31,6 +31,7 @@ internal sealed class NumberRendererComponent : BehaviorComponent
     public Sprite? Digit9Sprite { get; set; }
 
     public int Value { get; set; }
+    public bool Visible { get; set; } = true;
 
     public void UseDefaultSprites(IAssetStore assetStore)
     {
@@ -76,6 +77,15 @@ internal sealed class NumberRendererComponent : BehaviorComponent
 
     public override void OnUpdate(in TimeStep timeStep)
     {
+        _spriteRendererComponent1.Visible = Visible;
+        _spriteRendererComponent10.Visible = Visible;
+        _spriteRendererComponent100.Visible = Visible;
+
+        if (!Visible)
+        {
+            return;
+        }
+
         var onesDigit = Value % 10;
         var tensDigit = (Value / 10) % 10;
         var hundredsDigit = (Value / 100) % 10;

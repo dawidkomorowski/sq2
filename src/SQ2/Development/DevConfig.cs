@@ -10,6 +10,7 @@ internal static class DevConfig
     private static DevConfigArgs? _devConfigArgs;
     public static Size? WindowSize => ReadConfig()?.WindowSize;
     public static string? MapFile => _devConfigArgs?.MapFile ?? ReadConfig()?.MapFile;
+    public static bool ShowPerfStats => ReadConfig()?.ShowPerfStats ?? false;
 
     public static class DebugDraw
     {
@@ -63,6 +64,7 @@ internal static class DevConfig
     {
         public Size? WindowSize { get; init; }
         public string? MapFile { get; init; }
+        public bool? ShowPerfStats { get; init; }
         public DebugDrawFileSection? DebugDraw { get; init; }
     }
 
