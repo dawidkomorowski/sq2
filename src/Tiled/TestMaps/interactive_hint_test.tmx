@@ -30,7 +30,7 @@
 </data>
  </layer>
  <objectgroup id="2" name="GamePlayObjects">
-  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="2189" y="201">
+  <object id="1" name="Player Spawn Point" type="PlayerSpawnPoint" x="54" y="198">
    <point/>
   </object>
   <object id="6" type="Metadata" x="108" y="108" width="144" height="108"/>
