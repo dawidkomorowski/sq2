@@ -38,7 +38,8 @@ internal sealed class LevelPreviewComponent : BehaviorComponent
         levelNameTextRenderer.FontFamilyName = GlobalSettings.Font;
 
         var levelImageEntity = Entity.CreateChildEntity();
-        levelImageEntity.CreateComponent<Transform2DComponent>();
+        var levelImageTransform = levelImageEntity.CreateComponent<Transform2DComponent>();
+        levelImageTransform.Scale = new Vector2(0.2, 0.2);
         var levelSpriteRenderer = levelImageEntity.CreateComponent<SpriteRendererComponent>();
         levelSpriteRenderer.BitmapInterpolationMode = BitmapInterpolationMode.NearestNeighbor;
         levelSpriteRenderer.SortingLayerName = GlobalSettings.SortingLayers.MenuForeground;
