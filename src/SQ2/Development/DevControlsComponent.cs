@@ -1,11 +1,13 @@
-﻿using Geisha.Engine.Core.Components;
+﻿using System;
+using System.IO;
+using Geisha.Engine.Core.Components;
 using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Input;
 using Geisha.Engine.Physics.Systems;
+using Geisha.Engine.Rendering.Backend;
 using Geisha.Engine.Windowing;
 using SQ2.Core;
 using SQ2.GamePlay.Common;
-using SQ2.GamePlay.Player;
 
 namespace SQ2.Development;
 
@@ -16,15 +18,25 @@ internal sealed class DevControlsComponent : BehaviorComponent
     private readonly IWindowingSystem _windowingSystem;
     private readonly GameSaveService _gameSaveService;
     private readonly GameStateService _gameStateService;
+    private readonly IRenderingBackend _renderingBackend;
 
-    public DevControlsComponent(Entity entity, ISceneManager sceneManager, IPhysicsSystem physicsSystem,
-        IWindowingSystem windowingSystem, GameSaveService gameSaveService, GameStateService gameStateService) : base(entity)
+    public DevControlsComponent
+    (
+        Entity entity,
+        ISceneManager sceneManager,
+        IPhysicsSystem physicsSystem,
+        IWindowingSystem windowingSystem,
+        GameSaveService gameSaveService,
+        GameStateService gameStateService,
+        IRenderingBackend renderingBackend
+    ) : base(entity)
     {
         _sceneManager = sceneManager;
         _physicsSystem = physicsSystem;
         _windowingSystem = windowingSystem;
         _gameSaveService = gameSaveService;
         _gameStateService = gameStateService;
+        _renderingBackend = renderingBackend;
     }
 
     public override void OnStart()
@@ -33,6 +45,7 @@ internal sealed class DevControlsComponent : BehaviorComponent
         inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction("LoadRescueSequence", Key.F1)
             .MapAction("CompleteLevel", Key.F2)
+            .MapAction("CaptureScreenshot", Key.F3)
             .MapAction("Reload", Key.F5)
             .MapAction("ClearSave", Key.F6)
             .MapAction("Respawn", Key.F8)
@@ -42,6 +55,7 @@ internal sealed class DevControlsComponent : BehaviorComponent
 
         inputComponent.BindAction("LoadRescueSequence", LoadRescueSequence);
         inputComponent.BindAction("CompleteLevel", CompleteLevel);
+        inputComponent.BindAction("CaptureScreenshot", CaptureScreenshot);
         inputComponent.BindAction("Reload", () => { _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.GameWorld); });
         inputComponent.BindAction("ClearSave", _gameSaveService.ClearSave);
         inputComponent.BindAction("Respawn", Respawn);
@@ -61,6 +75,16 @@ internal sealed class DevControlsComponent : BehaviorComponent
         var playerComponent = Query.GetPlayerComponent(Scene);
         _gameStateService.CompleteLevel(playerComponent.CoinsCollected);
         _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.LevelSummary);
+    }
+
+    private void CaptureScreenshot()
+    {
+        const string directory = "Screenshots";
+        Directory.CreateDirectory(directory);
+
+        var fileName = $"{DateTime.Now:s}.png".Replace(':', '-');
+        using var fileStream = File.OpenWrite(Path.Combine(directory, fileName));
+        _renderingBackend.Context2D.CaptureScreenshotAsPng(fileStream);
     }
 
     private void Respawn()
@@ -83,17 +107,34 @@ internal sealed class DevControlsComponentFactory : ComponentFactory<DevControls
     private readonly IWindowingSystem _windowingSystem;
     private readonly GameSaveService _gameSaveService;
     private readonly GameStateService _gameStateService;
+    private readonly IRenderingBackend _renderingBackend;
 
-    public DevControlsComponentFactory(ISceneManager sceneManager, IPhysicsSystem physicsSystem, IWindowingSystem windowingSystem,
-        GameSaveService gameSaveService, GameStateService gameStateService)
+    public DevControlsComponentFactory
+    (
+        ISceneManager sceneManager,
+        IPhysicsSystem physicsSystem,
+        IWindowingSystem windowingSystem,
+        GameSaveService gameSaveService,
+        GameStateService gameStateService,
+        IRenderingBackend renderingBackend
+    )
     {
         _sceneManager = sceneManager;
         _physicsSystem = physicsSystem;
         _windowingSystem = windowingSystem;
         _gameSaveService = gameSaveService;
         _gameStateService = gameStateService;
+        _renderingBackend = renderingBackend;
     }
 
     protected override DevControlsComponent CreateComponent(Entity entity) =>
-        new(entity, _sceneManager, _physicsSystem, _windowingSystem, _gameSaveService, _gameStateService);
+        new(
+            entity,
+            _sceneManager,
+            _physicsSystem,
+            _windowingSystem,
+            _gameSaveService,
+            _gameStateService,
+            _renderingBackend
+        );
 }
