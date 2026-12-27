@@ -21,6 +21,8 @@ internal sealed class GameStateService
     public int TotalDeaths => _gameSaveService.GameSave.GameStats.TotalDeaths;
     public TimeSpan TotalPlaytime => _gameSaveService.GameSave.GameStats.TotalPlaytime;
 
+    public int UnlockedLevel => _gameSaveService.GameSave.UnlockedLevel;
+
     public void InitializeGameSave()
     {
         _gameSaveService.LoadGame();
@@ -51,6 +53,11 @@ internal sealed class GameStateService
         var completedLevel = _selectedLevel;
         _selectedLevel = Math.Min(_selectedLevel + 1, maxLevelIndex);
         _gameSaveService.GameSave.CurrentLevel = _selectedLevel;
+
+        if (_selectedLevel >= _gameSaveService.GameSave.UnlockedLevel)
+        {
+            _gameSaveService.GameSave.UnlockedLevel = _selectedLevel;
+        }
 
         var topCollectedCoins = _gameSaveService.GameSave.CollectedCoins.GetValueOrDefault(completedLevel, 0);
         if (collectedCoins > topCollectedCoins)

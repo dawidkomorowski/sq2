@@ -52,6 +52,7 @@ internal sealed class DevControlsComponent : BehaviorComponent
             .MapAction("HideHUD", Key.F4)
             .MapAction("Reload", Key.F5)
             .MapAction("ClearSave", Key.F6)
+            .MapAction("UnlockLevels", Key.F7)
             .MapAction("Respawn", Key.F8)
             .MapAction("ToggleFullscreen", Key.F11)
             .MapAction("ToggleDebugPhysics", Key.F12)
@@ -63,6 +64,7 @@ internal sealed class DevControlsComponent : BehaviorComponent
         inputComponent.BindAction("HideHUD", HideHUD);
         inputComponent.BindAction("Reload", () => { _sceneManager.LoadEmptyScene(GlobalSettings.SceneNames.GameWorld); });
         inputComponent.BindAction("ClearSave", _gameSaveService.ClearSave);
+        inputComponent.BindAction("UnlockLevels", UnlockLevels);
         inputComponent.BindAction("Respawn", Respawn);
         inputComponent.BindAction("ToggleFullscreen", ToggleFullscreen);
         inputComponent.BindAction("ToggleDebugPhysics", () => { _physicsSystem.EnableDebugRendering = !_physicsSystem.EnableDebugRendering; });
@@ -110,6 +112,12 @@ internal sealed class DevControlsComponent : BehaviorComponent
                 renderer.Visible = !renderer.Visible;
             }
         }
+    }
+
+    private void UnlockLevels()
+    {
+        _gameSaveService.GameSave.UnlockedLevel = LevelInfo.Levels.Length - 1;
+        _gameSaveService.SaveGame();
     }
 
     private void Respawn()

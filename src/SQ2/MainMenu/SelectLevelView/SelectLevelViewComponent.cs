@@ -71,6 +71,11 @@ internal sealed class SelectLevelViewComponent : BehaviorComponent
 
         foreach (var levelInfo in LevelInfo.Levels)
         {
+            if (levelInfo.Index > _gameStateService.UnlockedLevel)
+            {
+                break;
+            }
+
             var levelPreviewEntity = Entity.CreateChildEntity();
             var levelPreviewTransform = levelPreviewEntity.CreateComponent<Transform2DComponent>();
             var levelPreviewComponent = levelPreviewEntity.CreateComponent<LevelPreviewComponent>();
@@ -119,7 +124,7 @@ internal sealed class SelectLevelViewComponent : BehaviorComponent
         if (!_transitionCompleted) return;
 
         _lastSelectedLevel = _selectedLevel;
-        _selectedLevel = Math.Min(_selectedLevel + 1, LevelInfo.Levels.Length - 1);
+        _selectedLevel = Math.Min(_selectedLevel + 1, _gameStateService.UnlockedLevel);
         _transitionTimer = TimeSpan.Zero;
         _transitionCompleted = false;
     }
